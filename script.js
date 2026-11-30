@@ -791,6 +791,13 @@ function initMobileNavigation() {
     const mobileMenu = document.getElementById('mobileMenu');
     const backdrop = document.getElementById('mobileMenuBackdrop') || document.querySelector('.mobile-menu-backdrop');
 
+    if (mobileMenu && mobileMenu.dataset.rrcMobileNavInit === 'true') {
+        return;
+    }
+    if (mobileMenu) {
+        mobileMenu.dataset.rrcMobileNavInit = 'true';
+    }
+
     // Initial accessibility state
     if (menuToggle) {
         menuToggle.setAttribute('aria-expanded', 'false');
@@ -859,43 +866,86 @@ function initMobileNavigation() {
         }
     });
 
-    // Mobile submenu accordion toggles (.m-trigger)
-    document.querySelectorAll('.m-trigger').forEach(trigger => {
-        if (trigger.dataset.boundMTrigger) return;
-        trigger.dataset.boundMTrigger = 'true';
-        trigger.addEventListener('click', function(e) {
-            const submenu = this.nextElementSibling;
-            if (!submenu) return;
-            e.preventDefault();
+    function collapseNestedNriPanels(nriSubmenu) {
+        if (!nriSubmenu) return;
+        nriSubmenu.querySelectorAll('.m-nri-cat-panel').forEach(panel => {
+            panel.classList.remove('is-open', 'active');
+        });
+        nriSubmenu.querySelectorAll('.m-nri-cat-trigger').forEach(btn => {
+            btn.setAttribute('aria-expanded', 'false');
+        });
+    }
 
-            const isCurrentlyActive = submenu.classList.contains('active') || submenu.classList.contains('show');
+    // Mobile submenu & nested NRI category accordion toggles (capture phase prevents double-toggle with inline scripts)
+    if (mobileMenu && mobileMenu.dataset.megaMenuAccordionInit !== 'true') {
+        mobileMenu.dataset.megaMenuAccordionInit = 'true';
 
-            // Close all open submenus accordion style
-            document.querySelectorAll('.m-submenu').forEach(m => {
-                m.classList.remove('active');
-                m.classList.remove('show');
-            });
-            document.querySelectorAll('.m-trigger i').forEach(i => i.style.transform = 'rotate(0deg)');
-            document.querySelectorAll('.m-trigger').forEach(t => t.setAttribute('aria-expanded', 'false'));
+        mobileMenu.querySelectorAll('.m-trigger i').forEach(ic => {
+            ic.style.transition = 'transform 0.25s ease';
+        });
 
-            // Toggle active state
-            if (!isCurrentlyActive) {
-                submenu.classList.add('active');
-                submenu.classList.add('show');
-                const icon = this.querySelector('i');
-                if (icon) icon.style.transform = 'rotate(180deg)';
-                this.setAttribute('aria-expanded', 'true');
+        mobileMenu.addEventListener('click', function (e) {
+            const catTrigger = e.target.closest('.m-nri-cat-trigger');
+            if (catTrigger && mobileMenu.contains(catTrigger)) {
+                const panel = catTrigger.nextElementSibling;
+                if (!panel || !panel.classList.contains('m-nri-cat-panel')) return;
+
+                e.preventDefault();
+                e.stopPropagation();
+                e.stopImmediatePropagation();
+
+                const nriContainer = catTrigger.closest('#mNriMenu') || mobileMenu;
+                const wasOpen = panel.classList.contains('is-open') || panel.classList.contains('active');
+
+                collapseNestedNriPanels(nriContainer);
+
+                if (!wasOpen) {
+                    panel.classList.add('is-open', 'active');
+                    catTrigger.setAttribute('aria-expanded', 'true');
+                }
+                return;
             }
-        });
-    });
 
-    // Close mobile menu when navigating to anchor links
-    if (mobileMenu) {
-        mobileMenu.querySelectorAll('a:not(.m-trigger)').forEach(link => {
-            link.addEventListener('click', () => {
+            const trigger = e.target.closest('.m-trigger');
+            if (trigger && mobileMenu.contains(trigger)) {
+                const submenu = trigger.nextElementSibling;
+                if (!submenu || !submenu.classList.contains('m-submenu')) return;
+
+                e.preventDefault();
+                e.stopPropagation();
+                e.stopImmediatePropagation();
+
+                const isCurrentlyActive = submenu.classList.contains('active') || submenu.classList.contains('show');
+
+                // Close all open top-level submenus accordion style
+                mobileMenu.querySelectorAll('.m-submenu').forEach(m => {
+                    m.classList.remove('active', 'show');
+                });
+                mobileMenu.querySelectorAll('.m-trigger i').forEach(i => {
+                    i.style.transition = 'transform 0.25s ease';
+                    i.style.transform = 'rotate(0deg)';
+                });
+                mobileMenu.querySelectorAll('.m-trigger').forEach(t => {
+                    t.classList.remove('active');
+                    t.setAttribute('aria-expanded', 'false');
+                });
+                collapseNestedNriPanels(mobileMenu.querySelector('#mNriMenu'));
+
+                // Toggle active state
+                if (!isCurrentlyActive) {
+                    submenu.classList.add('active', 'show');
+                    const icon = trigger.querySelector('i');
+                    if (icon) icon.style.transform = 'rotate(180deg)';
+                    trigger.setAttribute('aria-expanded', 'true');
+                }
+                return;
+            }
+
+            // Close mobile menu when navigating to non-trigger links
+            if (e.target.closest('a:not(.m-trigger)')) {
                 closeMenuFn();
-            });
-        });
+            }
+        }, true);
     }
 }
 

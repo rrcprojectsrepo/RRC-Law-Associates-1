@@ -1179,68 +1179,8 @@ html {
 
 /* ==========================================================================
    11. DESKTOP NAVIGATION DROPDOWN GUARANTEES
+   (Deferred to topbar.css master mega-menu rules)
    ========================================================================== */
-@media (min-width: 992px) {
-  .dropdown-menu-nri {
-    width: 720px !important;
-    max-width: calc(100vw - 32px) !important;
-    max-height: none !important;
-    overflow-y: visible !important;
-    display: none;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    grid-template-rows: auto !important;
-    grid-auto-flow: row !important;
-    column-gap: 28px !important;
-    row-gap: 0 !important;
-    padding: 16px 20px !important;
-  }
-
-  .dropdown-menu-nri>.nri-column-wrap {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 2px !important;
-    list-style: none !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    width: 100% !important;
-  }
-
-  .dropdown-menu-nri>.nri-column-wrap:first-child {
-    grid-column: 1 !important;
-    grid-row: 1 !important;
-  }
-
-  .dropdown-menu-nri>.nri-column-wrap:last-child {
-    grid-column: 2 !important;
-    grid-row: 1 !important;
-  }
-
-  .dropdown-menu-nri .dropdown-header {
-    display: none !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    border: none !important;
-    height: 0 !important;
-    visibility: hidden !important;
-  }
-
-  .dropdown-menu-nri:not(:has(.nri-column-wrap)) {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    grid-template-rows: repeat(7, auto) !important;
-    grid-auto-flow: column !important;
-  }
-
-  .dropdown-menu-nri::after {
-    content: "" !important;
-    position: absolute !important;
-    top: 16px !important;
-    bottom: 16px !important;
-    left: 50% !important;
-    width: 1px !important;
-    background: rgba(201, 164, 77, 0.2) !important;
-    pointer-events: none !important;
-  }
-}
 
 /* ==========================================================================
    12. APPROVED RRC LAW ASSOCIATES FOOTER — HIGH CONTRAST PROTECTION
