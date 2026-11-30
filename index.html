@@ -30,6 +30,8 @@
     <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
+    <link rel="preload" as="image" href="assets/images/home-hero/hero-consultation-1.webp" type="image/webp"
+        fetchpriority="high">
     <link rel="stylesheet" href="style2.css?v=20261008-1">
     <meta name="google-site-verification" content="phPu52ozaj7u1nEm-31wqBz378k287X8BLJsWgQsCbM" />
     <!-- Google tag (gtag.js) -->
@@ -45,7 +47,7 @@
     <script src="script2.js?v=20261008-1" defer="defer"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- LINK CSS (IMPORTANT) -->
-    <link rel="stylesheet" href="style.css?v=20261008-1">
+    <link rel="stylesheet" href="style.css?v=20261128-1">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer="defer"></script>
@@ -654,61 +656,100 @@
         </div>
     </div>
     <!-- hero section -->
-    <section id="home" class="hero">
+    <section id="home" class="hero home-hero-carousel" aria-roledescription="carousel"
+        aria-label="RRC Law Associates Consultation Highlights" tabindex="0">
 
-        <!-- Background -->
-        <div class="hero-bg">
-            <img src="assets/images/hero-law-office.jpg" alt="Professional law office interior" />
-            <div class="img-gradient"></div>
+        <!-- 4-Image Background Carousel Track -->
+        <div id="homeHeroTrack" class="home-hero-track" aria-hidden="true">
+            <div class="home-hero-slide is-active" data-slide-index="0" aria-hidden="false">
+                <img src="assets/images/home-hero/hero-consultation-1.webp"
+                    alt="Senior Indian advocate consulting with NRI clients at RRC Law Associates"
+                    class="home-hero-slide-img home-hero-slide-img--1"
+                    width="1670" height="942" loading="eager" fetchpriority="high" decoding="async" />
+            </div>
+            <div class="home-hero-slide" data-slide-index="1" aria-hidden="true">
+                <img src="assets/images/home-hero/hero-consultation-2.webp"
+                    alt="Advocate advising a client inside the RRC Law Associates chamber"
+                    class="home-hero-slide-img home-hero-slide-img--2"
+                    width="1672" height="941" loading="lazy" fetchpriority="low" decoding="async" />
+            </div>
+            <div class="home-hero-slide" data-slide-index="2" aria-hidden="true">
+                <img src="assets/images/home-hero/hero-consultation-3.webp"
+                    alt="Legal consultation with counsel and clients in a warm office at RRC Law Associates"
+                    class="home-hero-slide-img home-hero-slide-img--3"
+                    width="1672" height="941" loading="lazy" fetchpriority="low" decoding="async" />
+            </div>
+            <div class="home-hero-slide" data-slide-index="3" aria-hidden="true">
+                <img src="assets/images/home-hero/hero-consultation-4.webp"
+                    alt="Client consultation with legal associate at RRC Law Associates office"
+                    class="home-hero-slide-img home-hero-slide-img--4"
+                    width="1672" height="941" loading="lazy" fetchpriority="low" decoding="async" />
+            </div>
         </div>
 
-        <!-- Content -->
+        <!-- Dark Navy Gradient Overlay -->
+        <div class="home-hero-overlay" aria-hidden="true"></div>
 
-        <div class="hero-content">
-            <div class="hero-inner text-start">
+        <!-- Content (Preserved Existing Copy & CTAs) -->
+        <div class="hero-content home-hero-content">
+            <div class="hero-inner home-hero-inner text-start">
                 <!-- Heading -->
-                <h1 class="law-firm-heading p-2">
-                    <span class="rrc-text"> RRC Law Associates</span>
+                <h1 class="law-firm-heading">
+                    <span class="rrc-text">RRC Law Associates</span>
                 </h1>
                 <!-- Subheading -->
-                <h2 class="law-firm-subheading p-2 text-white">
+                <h2 class="law-firm-subheading text-white">
                     Trusted Indian Legal Experts for Global NRI Community.
                 </h2>
-                <p class="rrc-subtext p-2 gap-5"
-                    style="letter-spacing: 1px; line-height: 1.8; text-transform: uppercase; font-size: 0.85rem;">
-                <div class="gap-3"
-                    style="font-size: 0.9rem; font-weight: 500; opacity: 0.8; display: flex; flex-wrap: wrap; gap: 5px;">
-                    <span class="glass-container" style="color: #ffffff; border: 1px solid var(--gold); padding: 6px;">
+                <!-- Service Highlights -->
+                <div class="home-hero-highlights" role="list" aria-label="Core service highlights">
+                    <span class="glass-container home-hero-pill" role="listitem">
                         Property Litigation
                     </span>
-                    <span class="glass-container" style="color: #ffffff; border: 1px solid var(--gold); padding: 6px;">
+                    <span class="glass-container home-hero-pill" role="listitem">
                         Criminal Defense
                     </span>
-
-                    <span class="glass-container" style="color: #ffffff; border: 1px solid var(--gold); padding: 6px;">
+                    <span class="glass-container home-hero-pill" role="listitem">
                         NRI Legal Desk
                     </span>
-                    <span class="glass-container" style="color: #ffffff; border: 1px solid var(--gold); padding: 6px;">
+                    <span class="glass-container home-hero-pill" role="listitem">
                         Remote Advocacy
                     </span>
                 </div>
-                </p>
-                <h2 class="law-text p-3">
+                <h2 class="law-text home-hero-support">
                     Need Legal Assistance?
                 </h2>
-                <div class="hero-cta d-flex gap-3">
-                    <div>
-                        <a href="./booking.html">
-                            <button class="btn-gold">Book Consultation</button>
-                        </a>
-                    </div>
-                    <div>
-                        <a href="tel:+919876543210" class="text-black">
-                            <button class="btn-gold-outline" data-link="index.html#contact">Call Now</button>
-                        </a>
-                    </div>
+                <div class="hero-cta home-hero-cta">
+                    <a href="./booking.html" class="btn-gold home-hero-btn-primary">Book Consultation</a>
+                    <a href="tel:+919876543210" class="btn-gold-outline home-hero-btn-outline"
+                        data-link="index.html#contact">Call Now</a>
                 </div>
             </div>
+        </div>
+
+        <!-- Carousel Controls: Previous / Next Arrows -->
+        <button type="button" class="home-hero-arrow home-hero-arrow--prev"
+            aria-label="Previous slide" aria-controls="homeHeroTrack">
+            <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="home-hero-arrow home-hero-arrow--next"
+            aria-label="Next slide" aria-controls="homeHeroTrack">
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </button>
+
+        <!-- Carousel Pagination Dots -->
+        <div class="home-hero-pagination" role="group" aria-label="Hero slide pagination">
+            <button type="button" class="home-hero-dot is-active" data-slide-to="0"
+                aria-label="Go to slide 1" aria-current="true"></button>
+            <button type="button" class="home-hero-dot" data-slide-to="1"
+                aria-label="Go to slide 2" aria-current="false"></button>
+            <button type="button" class="home-hero-dot" data-slide-to="2"
+                aria-label="Go to slide 3" aria-current="false"></button>
+            <button type="button" class="home-hero-dot" data-slide-to="3"
+                aria-label="Go to slide 4" aria-current="false"></button>
+        </div>
+
+        <span class="visually-hidden home-hero-sr-status" aria-live="polite"></span>
     </section>
 
     <!-- about us -->
