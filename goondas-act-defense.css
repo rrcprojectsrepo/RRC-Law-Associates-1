@@ -1,0 +1,1068 @@
+/* ==========================================================================
+   RRC Law Associates — Goondas Act Defense Service Page Stylesheet
+   Scoped strictly under .goondas-page so global header, nav, and footer remain untouched.
+   ========================================================================== */
+
+body.goondas-page {
+  --gd-navy: #0E1C2F;
+  --gd-navy-deep: #081322;
+  --gd-gold: #775A19;
+  --gd-gold-brand: #c9a24d;
+  --gd-gold-bright: #FED488;
+  --gd-bg: #f9f9ff;
+  --gd-white: #ffffff;
+  --gd-surface-soft: #f2f3fb;
+  --gd-text: #1e293b;
+  --gd-text-muted: #475569;
+  --gd-border: rgba(14, 28, 47, 0.11);
+  --gd-gold-border: rgba(201, 162, 77, 0.42);
+  --gd-radius-sm: 8px;
+  --gd-radius-md: 14px;
+  --gd-radius-lg: 18px;
+
+  background-color: var(--gd-bg) !important;
+  color: var(--gd-text) !important;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif !important;
+}
+
+/* Preserved Global Mobile Drawer Link Parity (matches existing site pages for .m-link & .m-trigger) */
+.goondas-page .mobile-menu {
+  max-width: min(350px, 100vw) !important;
+}
+
+.goondas-page .mobile-menu .close-menu {
+  align-self: flex-end;
+  line-height: 1;
+  padding: 2px 6px;
+}
+
+.goondas-page .mobile-menu .m-link {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 1.05rem;
+  font-weight: 500;
+  display: block;
+  padding: 15px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  width: 100%;
+  text-align: left;
+}
+
+.goondas-page .mobile-menu .m-trigger {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.goondas-page .mobile-menu .m-submenu .m-sub-item.active {
+  color: #FED488;
+  font-weight: 600;
+}
+
+/* Editorial Typography Scope Inside Main Content Only */
+.goondas-page main h1,
+.goondas-page main h2,
+.goondas-page main h3,
+.goondas-page main h4 {
+  font-family: 'Playfair Display', Georgia, serif;
+  color: var(--gd-navy);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.goondas-page main p,
+.goondas-page main li {
+  color: var(--gd-text);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+.goondas-page .gd-lucide {
+  width: 22px;
+  height: 22px;
+  stroke-width: 1.85;
+  flex-shrink: 0;
+}
+
+/* Focus Accessibility Inside Page Sections */
+.goondas-page main a:focus-visible,
+.goondas-page main button:focus-visible {
+  outline: 2px solid var(--gd-gold-brand);
+  outline-offset: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   SECTION 1: HERO (Split 45/55 Portrait Layout + Subtle Bottom Strip)
+   -------------------------------------------------------------------------- */
+.goondas-page .gd-hero {
+  background: linear-gradient(180deg, #ffffff 0%, #f9f9ff 100%);
+  padding: 130px 0 34px;
+  border-bottom: 1px solid var(--gd-border);
+  position: relative;
+}
+
+.goondas-page .gd-hero-split {
+  display: grid;
+  grid-template-columns: minmax(0, 47fr) minmax(0, 53fr);
+  gap: clamp(24px, 3vw, 44px);
+  align-items: center;
+}
+
+.goondas-page .gd-hero-visual {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+}
+
+.goondas-page .gd-breadcrumb {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--gd-text-muted);
+  margin-bottom: 14px;
+}
+
+.goondas-page .gd-breadcrumb a {
+  color: var(--gd-gold);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.goondas-page .gd-breadcrumb a:hover {
+  color: var(--gd-navy);
+  text-decoration: underline;
+}
+
+.goondas-page .gd-breadcrumb span[aria-hidden="true"] {
+  color: #94a3b8;
+}
+
+.goondas-page .gd-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: rgba(201, 162, 77, 0.14);
+  border: 1px solid var(--gd-gold-border);
+  color: var(--gd-gold);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.goondas-page .gd-hero-title {
+  font-size: clamp(2rem, 3.2vw, 3rem);
+  line-height: 1.15;
+  color: var(--gd-navy);
+  margin-bottom: 16px;
+}
+
+.goondas-page .gd-hero-desc {
+  font-size: 1.04rem;
+  line-height: 1.72;
+  color: var(--gd-text-muted);
+  max-width: 590px;
+  margin-bottom: 24px;
+}
+
+.goondas-page .gd-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.goondas-page .gd-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: var(--gd-radius-sm);
+  background-color: var(--gd-navy);
+  color: var(--gd-gold-bright) !important;
+  border: 1.5px solid var(--gd-navy);
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: none !important;
+  box-shadow: 0 6px 18px rgba(14, 28, 47, 0.14);
+  transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.2s ease, color 0.22s ease;
+}
+
+.goondas-page .gd-btn-primary:hover {
+  background-color: #162a45;
+  border-color: var(--gd-gold-brand);
+  color: #ffffff !important;
+  transform: translateY(-2px);
+}
+
+.goondas-page .gd-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 19px;
+  border-radius: var(--gd-radius-sm);
+  background-color: var(--gd-white);
+  color: var(--gd-navy) !important;
+  border: 1.5px solid var(--gd-gold-border);
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: none !important;
+  transition: border-color 0.22s ease, background-color 0.22s ease, transform 0.2s ease;
+}
+
+.goondas-page .gd-btn-secondary:hover {
+  background-color: rgba(201, 162, 77, 0.1);
+  border-color: var(--gd-gold);
+  transform: translateY(-2px);
+}
+
+/* Scoped 4:5 Portrait Image Wrappers & Elements */
+.goondas-page .gd-image-wrap {
+  width: 100%;
+  max-width: 470px;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.goondas-page .gd-hero-media {
+  position: relative;
+  padding: 10px;
+  border-radius: 16px;
+  background: var(--gd-white);
+  border: 1px solid var(--gd-gold-border);
+  box-shadow: 0 18px 42px rgba(14, 28, 47, 0.11);
+}
+
+.goondas-page .gd-image-wrap--hero {
+  max-width: clamp(360px, 32vw, 456px);
+  overflow: visible;
+}
+
+.goondas-page .gd-hero-media::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 96px;
+  height: 96px;
+  border-top: 3px solid var(--gd-gold-brand);
+  border-right: 3px solid var(--gd-gold-brand);
+  border-top-right-radius: 16px;
+  pointer-events: none;
+}
+
+.goondas-page .goondas-section-image {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  height: auto;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+  border-radius: 12px;
+}
+
+.goondas-page .goondas-hero-image {
+  object-position: center 16%;
+}
+
+/* Bottom Hero Info Strip */
+.goondas-page .gd-hero-strip {
+  margin-top: 26px;
+  padding: 15px 20px;
+  border-radius: var(--gd-radius-md);
+  background-color: var(--gd-white);
+  border: 1px solid var(--gd-border);
+  border-left: 4px solid var(--gd-gold-brand);
+  box-shadow: 0 4px 16px rgba(14, 28, 47, 0.04);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.goondas-page .gd-strip-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 0.93rem;
+  font-weight: 600;
+  color: var(--gd-navy);
+}
+
+.goondas-page .gd-strip-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: rgba(201, 162, 77, 0.14);
+  border: 1px solid var(--gd-gold-border);
+  color: var(--gd-gold);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.goondas-page .gd-strip-icon .gd-lucide {
+  width: 18px;
+  height: 18px;
+}
+
+/* --------------------------------------------------------------------------
+   SHARED SECTION STYLING
+   -------------------------------------------------------------------------- */
+.goondas-page .gd-section {
+  padding: 52px 0;
+  scroll-margin-top: 110px;
+}
+
+.goondas-page .gd-section--alt {
+  background-color: var(--gd-white);
+  border-top: 1px solid var(--gd-border);
+  border-bottom: 1px solid var(--gd-border);
+}
+
+.goondas-page .gd-section--tinted {
+  background-color: var(--gd-bg);
+}
+
+.goondas-page .gd-section-header {
+  max-width: 760px;
+  margin: 0 auto 30px;
+  text-align: center;
+}
+
+.goondas-page .gd-section-kicker {
+  display: inline-block;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--gd-gold);
+  margin-bottom: 8px;
+}
+
+.goondas-page .gd-section-title {
+  font-size: clamp(1.65rem, 2.4vw, 2.25rem);
+  line-height: 1.24;
+  color: var(--gd-navy);
+  margin-bottom: 12px;
+}
+
+.goondas-page .gd-section-subtitle {
+  font-size: 0.99rem;
+  line-height: 1.68;
+  color: var(--gd-text-muted);
+  margin: 0 auto;
+}
+
+/* Editorial Media Frame (4:5 Portrait Composition) */
+.goondas-page .gd-editorial-media {
+  padding: 8px;
+  border-radius: 16px;
+  background: var(--gd-white);
+  border: 1px solid var(--gd-gold-border);
+  box-shadow: 0 12px 30px rgba(14, 28, 47, 0.08);
+}
+
+/* Section 2: Statutory Summary + Key Pillars */
+.goondas-page .gd-statute-lead {
+  padding: 16px 20px;
+  border-radius: var(--gd-radius-sm);
+  background-color: var(--gd-surface-soft);
+  border-left: 4px solid var(--gd-gold-brand);
+  font-size: 0.965rem;
+  line-height: 1.68;
+  color: var(--gd-navy);
+  margin-bottom: 22px;
+}
+
+.goondas-page .gd-pillar-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.goondas-page .gd-pillar-item {
+  padding: 16px;
+  border-radius: var(--gd-radius-sm);
+  background-color: var(--gd-bg);
+  border: 1px solid var(--gd-border);
+}
+
+.goondas-page .gd-pillar-item h3 {
+  font-size: 1.04rem;
+  margin-bottom: 6px;
+  color: var(--gd-navy);
+}
+
+.goondas-page .gd-pillar-item p {
+  font-size: 0.89rem;
+  line-height: 1.6;
+  color: var(--gd-text-muted);
+  margin: 0;
+}
+
+.goondas-page .gd-related-links {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--gd-border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  font-size: 0.88rem;
+}
+
+.goondas-page .gd-related-links strong {
+  color: var(--gd-navy);
+}
+
+.goondas-page .gd-related-links a {
+  color: var(--gd-gold);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(119, 90, 25, 0.3);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.goondas-page .gd-related-links a:hover {
+  color: var(--gd-navy);
+  border-bottom-color: var(--gd-navy);
+}
+
+/* Section 3: Six Service Cards */
+.goondas-page .gd-service-card {
+  background-color: var(--gd-white);
+  border: 1px solid var(--gd-border);
+  border-radius: var(--gd-radius-md);
+  padding: 26px 22px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 6px 20px rgba(14, 28, 47, 0.04);
+  transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+}
+
+.goondas-page .gd-service-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(14, 28, 47, 0.08);
+  border-color: var(--gd-gold-border);
+}
+
+.goondas-page .gd-card-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  background-color: rgba(201, 162, 77, 0.14);
+  border: 1px solid var(--gd-gold-border);
+  color: var(--gd-gold);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  transition: background-color 0.22s ease, color 0.22s ease;
+}
+
+.goondas-page .gd-service-card:hover .gd-card-icon {
+  background-color: var(--gd-navy);
+  color: var(--gd-gold-bright);
+  border-color: var(--gd-navy);
+}
+
+.goondas-page .gd-service-card h3 {
+  font-size: 1.15rem;
+  line-height: 1.32;
+  margin-bottom: 10px;
+  color: var(--gd-navy);
+}
+
+.goondas-page .gd-service-card p {
+  font-size: 0.935rem;
+  line-height: 1.64;
+  color: var(--gd-text-muted);
+  margin: 0;
+}
+
+/* Section 4: Grounds for Challenging Detention */
+@media (min-width: 992px) {
+  .goondas-page #challenging-detention .gd-grounds-sticky {
+    position: sticky;
+    top: 132px;
+  }
+}
+
+.goondas-page .gd-grounds-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.goondas-page .gd-ground-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(201, 162, 77, 0.34);
+}
+
+.goondas-page .gd-ground-item:first-child {
+  padding-top: 4px;
+}
+
+.goondas-page .gd-ground-item:last-child {
+  border-bottom: none;
+  padding-bottom: 4px;
+}
+
+.goondas-page .gd-ground-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: rgba(201, 162, 77, 0.14);
+  border: 1px solid var(--gd-gold-border);
+  color: var(--gd-gold);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.goondas-page .gd-ground-icon .gd-lucide {
+  width: 18px;
+  height: 18px;
+}
+
+.goondas-page .gd-ground-item h3 {
+  font-size: 1.05rem;
+  margin-bottom: 4px;
+  color: var(--gd-navy);
+}
+
+.goondas-page .gd-ground-item p {
+  font-size: 0.915rem;
+  line-height: 1.58;
+  color: var(--gd-text-muted);
+  margin: 0;
+}
+
+.goondas-page .gd-legal-note {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-radius: var(--gd-radius-sm);
+  background-color: var(--gd-bg);
+  border: 1px solid var(--gd-border);
+  border-left: 3px solid var(--gd-gold-brand);
+  font-size: 0.89rem;
+  line-height: 1.6;
+  color: var(--gd-text);
+}
+
+/* Section 5: Responsive Process Timeline (Horizontal Desktop -> Vertical Mobile/Tablet) */
+.goondas-page .gd-timeline {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+  position: relative;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.goondas-page .gd-timeline::before {
+  content: "";
+  position: absolute;
+  top: 26px;
+  left: 12%;
+  right: 12%;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(201, 162, 77, 0.35), rgba(201, 162, 77, 0.85), rgba(201, 162, 77, 0.35));
+  z-index: 0;
+}
+
+.goondas-page .gd-step {
+  position: relative;
+  z-index: 1;
+  background: var(--gd-white);
+  border: 1px solid var(--gd-border);
+  border-radius: var(--gd-radius-md);
+  padding: 24px 20px;
+  box-shadow: 0 6px 20px rgba(14, 28, 47, 0.04);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.22s ease, border-color 0.22s ease;
+}
+
+.goondas-page .gd-step:hover {
+  transform: translateY(-3px);
+  border-color: var(--gd-gold-border);
+}
+
+.goondas-page .gd-step-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.goondas-page .gd-step-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--gd-navy);
+  border: 2px solid var(--gd-gold-brand);
+  color: var(--gd-gold-bright);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 14px rgba(14, 28, 47, 0.14);
+}
+
+.goondas-page .gd-step-num {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--gd-gold);
+}
+
+.goondas-page .gd-step h3 {
+  font-size: 1.12rem;
+  margin-bottom: 8px;
+  color: var(--gd-navy);
+}
+
+.goondas-page .gd-step p {
+  font-size: 0.92rem;
+  line-height: 1.62;
+  color: var(--gd-text-muted);
+  margin: 0;
+}
+
+/* Section 6: Habeas Corpus & Constitutional Remedies */
+.goondas-page .gd-hc-points {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.goondas-page .gd-hc-point {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 15px;
+  border-radius: var(--gd-radius-sm);
+  background: var(--gd-bg);
+  border: 1px solid var(--gd-border);
+}
+
+.goondas-page .gd-hc-point .gd-lucide {
+  color: var(--gd-gold);
+  margin-top: 2px;
+}
+
+.goondas-page .gd-hc-point strong {
+  display: block;
+  font-size: 0.96rem;
+  color: var(--gd-navy);
+  margin-bottom: 2px;
+}
+
+.goondas-page .gd-hc-point span {
+  display: block;
+  font-size: 0.895rem;
+  line-height: 1.56;
+  color: var(--gd-text-muted);
+}
+
+/* Section 7: Why Choose RRC Law Associates */
+.goondas-page .gd-why-card {
+  background: var(--gd-white);
+  border: 1px solid var(--gd-border);
+  border-top: 3px solid var(--gd-gold-brand);
+  border-radius: var(--gd-radius-md);
+  padding: 24px 20px;
+  height: 100%;
+  box-shadow: 0 6px 20px rgba(14, 28, 47, 0.04);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.goondas-page .gd-why-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(14, 28, 47, 0.08);
+}
+
+.goondas-page .gd-why-card h3 {
+  font-size: 1.12rem;
+  margin-bottom: 8px;
+  color: var(--gd-navy);
+}
+
+.goondas-page .gd-why-card p {
+  font-size: 0.92rem;
+  line-height: 1.62;
+  color: var(--gd-text-muted);
+  margin: 0;
+}
+
+/* Section 8: Accessible Single-Open FAQ Accordion */
+.goondas-page .gd-faq-wrap {
+  max-width: 880px;
+  margin: 0 auto;
+}
+
+.goondas-page .gd-faq-item {
+  background: var(--gd-white);
+  border: 1px solid var(--gd-border);
+  border-radius: var(--gd-radius-sm);
+  margin-bottom: 12px;
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.goondas-page .gd-faq-item.is-open {
+  border-color: var(--gd-gold-border);
+  box-shadow: 0 8px 22px rgba(14, 28, 47, 0.06);
+}
+
+.goondas-page .gd-faq-item h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.goondas-page .gd-faq-trigger {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  padding: 17px 20px;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  cursor: pointer;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.07rem;
+  font-weight: 700;
+  color: var(--gd-navy);
+  transition: background-color 0.2s ease;
+}
+
+.goondas-page .gd-faq-item.is-open .gd-faq-trigger {
+  background-color: rgba(201, 162, 77, 0.1);
+}
+
+.goondas-page .gd-faq-chevron {
+  width: 20px;
+  height: 20px;
+  color: var(--gd-gold);
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+.goondas-page .gd-faq-item.is-open .gd-faq-chevron {
+  transform: rotate(180deg);
+}
+
+.goondas-page .gd-faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.26s ease;
+}
+
+.goondas-page .gd-faq-item.is-open .gd-faq-panel {
+  grid-template-rows: 1fr;
+}
+
+.goondas-page .gd-faq-panel-inner {
+  overflow: hidden;
+}
+
+.goondas-page .gd-faq-panel-body {
+  padding: 2px 20px 18px;
+  font-size: 0.945rem;
+  line-height: 1.7;
+  color: var(--gd-text-muted);
+}
+
+/* Section 9: Final Dark Navy CTA Band */
+.goondas-page .gd-cta-section {
+  background: linear-gradient(135deg, #0E1C2F 0%, #091423 100%);
+  color: #ffffff;
+  padding: 50px 0;
+  border-top: 2px solid rgba(201, 162, 77, 0.45);
+}
+
+.goondas-page .gd-cta-section h2 {
+  color: #ffffff !important;
+  font-size: clamp(1.65rem, 2.5vw, 2.25rem);
+  line-height: 1.24;
+  margin-bottom: 14px;
+}
+
+.goondas-page .gd-cta-section p {
+  color: #dbe4f0 !important;
+  font-size: 1.01rem;
+  line-height: 1.72;
+  max-width: 560px;
+  margin-bottom: 24px;
+}
+
+.goondas-page .gd-cta-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(254, 212, 136, 0.12);
+  border: 1px solid rgba(254, 212, 136, 0.38);
+  color: var(--gd-gold-bright);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.goondas-page .gd-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.goondas-page .gd-btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 24px;
+  border-radius: var(--gd-radius-sm);
+  background-color: var(--gd-gold-bright);
+  color: var(--gd-navy) !important;
+  border: 1.5px solid var(--gd-gold-bright);
+  font-size: 0.94rem;
+  font-weight: 700;
+  text-decoration: none !important;
+  transition: background-color 0.22s ease, transform 0.2s ease;
+}
+
+.goondas-page .gd-btn-gold:hover {
+  background-color: #f3c46c;
+  transform: translateY(-2px);
+}
+
+.goondas-page .gd-btn-outline-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 22px;
+  border-radius: var(--gd-radius-sm);
+  background-color: transparent;
+  color: #ffffff !important;
+  border: 1.5px solid rgba(254, 212, 136, 0.65);
+  font-size: 0.94rem;
+  font-weight: 600;
+  text-decoration: none !important;
+  transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.2s ease;
+}
+
+.goondas-page .gd-btn-outline-gold:hover {
+  background-color: rgba(254, 212, 136, 0.14);
+  border-color: var(--gd-gold-bright);
+  color: var(--gd-gold-bright) !important;
+  transform: translateY(-2px);
+}
+
+.goondas-page .gd-cta-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  font-size: 0.9rem;
+  color: #cbd5e1;
+}
+
+.goondas-page .gd-cta-meta a {
+  color: var(--gd-gold-bright);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.goondas-page .gd-cta-meta a:hover {
+  text-decoration: underline;
+}
+
+.goondas-page .gd-cta-media {
+  padding: 8px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(254, 212, 136, 0.35);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.25);
+}
+
+.goondas-page .gd-image-wrap--cta {
+  max-width: clamp(320px, 28vw, 390px);
+}
+
+.goondas-page .goondas-cta-image {
+  object-position: center 24%;
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE BREAKPOINTS (1440px, 1280px, 1024px, 768px, 430px, 375px)
+   -------------------------------------------------------------------------- */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .goondas-page .gd-hero {
+    padding: 126px 0 32px;
+  }
+
+  .goondas-page .gd-hero-split {
+    gap: 28px;
+  }
+
+  .goondas-page .gd-image-wrap--hero {
+    max-width: 390px;
+  }
+
+  .goondas-page .gd-image-wrap--cta {
+    max-width: 340px;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .goondas-page .gd-hero {
+    padding: 122px 0 30px;
+  }
+
+  .goondas-page .gd-hero-split {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  .goondas-page .gd-hero-visual {
+    justify-content: center;
+  }
+
+  .goondas-page .gd-image-wrap,
+  .goondas-page .gd-image-wrap--hero,
+  .goondas-page .gd-image-wrap--cta {
+    max-width: 420px;
+    margin-inline: auto;
+  }
+
+  .goondas-page .gd-section {
+    padding: 44px 0;
+  }
+
+  .goondas-page .gd-hero-strip {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  /* Switch horizontal desktop timeline to vertical timeline on tablet/mobile */
+  .goondas-page .gd-timeline {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding-left: 26px;
+  }
+
+  .goondas-page .gd-timeline::before {
+    top: 18px;
+    bottom: 18px;
+    left: 25px;
+    right: auto;
+    width: 2px;
+    height: auto;
+    background: linear-gradient(180deg, rgba(201, 162, 77, 0.45), rgba(201, 162, 77, 0.85), rgba(201, 162, 77, 0.45));
+  }
+
+  .goondas-page .gd-step {
+    padding: 20px 18px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .goondas-page .gd-section {
+    padding: 36px 0;
+  }
+
+  .goondas-page .gd-section-header {
+    margin: 0 auto 24px;
+  }
+
+  .goondas-page .gd-pillar-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .goondas-page .gd-cta-section {
+    padding: 38px 0;
+  }
+
+  .goondas-page .gd-image-wrap,
+  .goondas-page .gd-image-wrap--hero,
+  .goondas-page .gd-image-wrap--cta {
+    max-width: 340px;
+  }
+}
+
+@media (max-width: 480px) {
+  .goondas-page .gd-hero {
+    padding: 114px 0 26px;
+  }
+
+  .goondas-page .gd-image-wrap,
+  .goondas-page .gd-image-wrap--hero,
+  .goondas-page .gd-image-wrap--cta {
+    max-width: 300px;
+  }
+
+  .goondas-page .gd-hero-actions,
+  .goondas-page .gd-cta-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .goondas-page .gd-btn-primary,
+  .goondas-page .gd-btn-secondary,
+  .goondas-page .gd-btn-gold,
+  .goondas-page .gd-btn-outline-gold {
+    width: 100%;
+    text-align: center;
+  }
+
+  .goondas-page .gd-faq-trigger {
+    padding: 15px 16px;
+    font-size: 1rem;
+  }
+
+  .goondas-page .gd-faq-panel-body {
+    padding: 0 16px 16px;
+  }
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  .goondas-page .gd-btn-primary,
+  .goondas-page .gd-btn-secondary,
+  .goondas-page .gd-service-card,
+  .goondas-page .gd-step,
+  .goondas-page .gd-why-card,
+  .goondas-page .gd-faq-item,
+  .goondas-page .gd-faq-trigger,
+  .goondas-page .gd-faq-chevron,
+  .goondas-page .gd-faq-panel,
+  .goondas-page .gd-btn-gold,
+  .goondas-page .gd-btn-outline-gold {
+    transition: none !important;
+    transform: none !important;
+  }
+}

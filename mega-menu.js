@@ -7,9 +7,208 @@
 (function () {
     let activeMenu = null; // 'nri-services' | 'practice-areas' | 'partners' | null
 
+    const NRI_CATEGORIES = [
+        {
+            id: 'property-civil',
+            mobilePanelId: 'mNriCatProperty',
+            title: 'Property & Civil Matters',
+            column: 'left',
+            items: [
+                { label: 'Wills, Probate & Estate Administration', href: '/wills-probate-estate-administration' },
+                { label: 'Landlord–Tenant & Eviction', href: '/nri-landlord-tenant-eviction/' },
+                { label: 'RERA & Builder Disputes', href: '/nri-rera-builder-disputes/' },
+                { label: 'Property Disputes', href: '/nri-property-disputes' },
+                { label: 'Power of Attorney', href: '/nri-power-of-attorney' }
+            ]
+        },
+        {
+            id: 'immigration-docs',
+            mobilePanelId: 'mNriCatImmigration',
+            title: 'Immigration & Documentation',
+            column: 'left',
+            items: [
+                { label: 'OCI Card & Ancestry Assistance', href: '/oci-card-assistance' },
+                { label: 'U.S.–India Documentation', href: '/us-india-documentation-services/' },
+                { label: 'Immigration & Visa Advisory', href: '/immigration-services/' },
+                { label: 'Certified Legal Translations', href: '/translation-services/' }
+            ]
+        },
+        {
+            id: 'tax-business',
+            mobilePanelId: 'mNriCatTaxBusiness',
+            title: 'Tax & Business Services',
+            column: 'right',
+            items: [
+                { label: 'NRI Tax Return Filing', href: '/nri-tax-return-filing/' },
+                { label: 'NRI Tax Dispute Resolution', href: '/nri-tax-dispute-resolution/' },
+                { label: 'Business & Commercial Advisory', href: '/nri-business-commercial-advisory/' },
+                { label: 'GST Registration & Compliance', href: '/gst-registration-services/' },
+                { label: 'MSME / Udyam Registration', href: '/msme-udyam-registration/' },
+                { label: 'Startup India / DPIIT Recognition', href: '/startup-india-dpiit-recognition/' }
+            ]
+        },
+        {
+            id: 'intellectual-property',
+            mobilePanelId: 'mNriCatIP',
+            title: 'Intellectual Property',
+            column: 'right',
+            items: [
+                { label: 'Trademark Filing & Registration', href: '/trademark-filing-registration/' },
+                { label: 'Copyright Filing & Registration', href: '/copyright-filing-registration/' },
+                { label: 'Patent Filing & Registration', href: '/patent-filing-registration/' },
+                { label: 'Industrial Design Filing & Registration', href: '/industrial-design-registration/' }
+            ]
+        },
+        {
+            id: 'other-legal',
+            mobilePanelId: 'mNriCatOther',
+            title: 'Other Legal Services',
+            column: 'left',
+            items: [
+                { label: 'Criminal Cases', href: '/nri-criminal-case' },
+                { label: 'Family & Matrimonial', href: '/nri-family-matrimonial' }
+            ]
+        }
+    ];
+
+    function normalizePath(value) {
+        return (value || '').replace(/\/$/, '').replace(/\.html$/, '');
+    }
+
+    function escapeHtml(str) {
+        return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    function isItemActive(href, activeHref, currentPath) {
+        const normHref = normalizePath(href);
+        return (activeHref && href === activeHref) ||
+            (normHref && normHref === currentPath && currentPath !== '');
+    }
+
+    function buildDesktopColumnHtml(columnKey, activeHref, currentPath) {
+        const categories = NRI_CATEGORIES.filter(cat => cat.column === columnKey);
+        const groupsHtml = categories.map(cat => {
+            const linksHtml = cat.items.map(item => {
+                const activeClass = isItemActive(item.href, activeHref, currentPath) ? ' active' : '';
+                return `<a class="dropdown-item${activeClass}" href="${escapeHtml(item.href)}">${escapeHtml(item.label)}</a>`;
+            }).join('');
+            return `
+                <div class="nri-category-group" data-nri-category="${escapeHtml(cat.id)}">
+                    <div class="nri-category-heading" role="presentation">${escapeHtml(cat.title)}</div>
+                    <div class="nri-category-links">${linksHtml}</div>
+                </div>`;
+        }).join('');
+        return `<li class="nri-column-wrap">${groupsHtml}</li>`;
+    }
+
+    function buildDesktopNriMenuHtml(activeHref, currentPath) {
+        return buildDesktopColumnHtml('left', activeHref, currentPath) +
+            buildDesktopColumnHtml('right', activeHref, currentPath);
+    }
+
+    function buildMobileNriCategoriesHtml(activeHref, currentPath) {
+        return NRI_CATEGORIES.map(cat => {
+            const linksHtml = cat.items.map(item => {
+                const activeClass = isItemActive(item.href, activeHref, currentPath) ? ' active' : '';
+                return `<a class="m-sub-item${activeClass}" href="${escapeHtml(item.href)}">${escapeHtml(item.label)}</a>`;
+            }).join('');
+            return `
+                <div class="m-nri-category" data-nri-category="${escapeHtml(cat.id)}">
+                    <button type="button" class="m-nri-cat-trigger" aria-expanded="false" aria-controls="${escapeHtml(cat.mobilePanelId)}">
+                        <span>${escapeHtml(cat.title)}</span>
+                        <i class="fa fa-chevron-down" aria-hidden="true"></i>
+                    </button>
+                    <div class="m-nri-cat-panel" id="${escapeHtml(cat.mobilePanelId)}">
+                        ${linksHtml}
+                    </div>
+                </div>`;
+        }).join('');
+    }
+
+    function collapseNestedNriCategories(nriSubmenu) {
+        if (!nriSubmenu) return;
+        nriSubmenu.querySelectorAll('.m-nri-cat-panel').forEach(panel => {
+            panel.classList.remove('is-open', 'active');
+        });
+        nriSubmenu.querySelectorAll('.m-nri-cat-trigger').forEach(btn => {
+            btn.setAttribute('aria-expanded', 'false');
+        });
+    }
+
+    function bindMobileAccordionHandler(mobileDrawer) {
+        if (!mobileDrawer || mobileDrawer.dataset.megaMenuAccordionInit === 'true') return;
+        mobileDrawer.dataset.megaMenuAccordionInit = 'true';
+
+        mobileDrawer.querySelectorAll('.m-trigger i').forEach(ic => {
+            ic.style.transition = 'transform 0.25s ease';
+        });
+
+        mobileDrawer.addEventListener('click', function (e) {
+            const catTrigger = e.target.closest('.m-nri-cat-trigger');
+            if (catTrigger && mobileDrawer.contains(catTrigger)) {
+                const panel = catTrigger.nextElementSibling;
+                if (!panel || !panel.classList.contains('m-nri-cat-panel')) return;
+
+                e.preventDefault();
+                e.stopPropagation();
+                e.stopImmediatePropagation();
+
+                const container = catTrigger.closest('#mNriMenu') || mobileDrawer;
+                const wasOpen = panel.classList.contains('is-open') || panel.classList.contains('active');
+
+                collapseNestedNriCategories(container);
+
+                if (!wasOpen) {
+                    panel.classList.add('is-open', 'active');
+                    catTrigger.setAttribute('aria-expanded', 'true');
+                }
+                return;
+            }
+
+            const trigger = e.target.closest('.m-trigger');
+            if (!trigger || !mobileDrawer.contains(trigger)) return;
+
+            const submenu = trigger.nextElementSibling;
+            if (!submenu || !submenu.classList.contains('m-submenu')) return;
+
+            e.preventDefault();
+            e.stopPropagation();
+            e.stopImmediatePropagation();
+
+            const icon = trigger.querySelector('i');
+            const wasActive = submenu.classList.contains('active') || submenu.classList.contains('show');
+
+            // Collapse all top-level accordions in mobile drawer
+            mobileDrawer.querySelectorAll('.m-submenu').forEach(sub => {
+                sub.classList.remove('active', 'show');
+            });
+            mobileDrawer.querySelectorAll('.m-trigger').forEach(tr => {
+                tr.classList.remove('active');
+                tr.setAttribute('aria-expanded', 'false');
+            });
+            mobileDrawer.querySelectorAll('.m-trigger i').forEach(ic => {
+                ic.style.transition = 'transform 0.25s ease';
+                ic.style.transform = 'rotate(0deg)';
+            });
+            collapseNestedNriCategories(mobileDrawer.querySelector('#mNriMenu'));
+
+            // Toggle selected top-level accordion
+            if (!wasActive) {
+                submenu.classList.add('active', 'show');
+                trigger.setAttribute('aria-expanded', 'true');
+                if (icon) icon.style.transform = 'rotate(180deg)';
+            }
+        }, true);
+    }
+
     function initMegaMenuController() {
         const header = document.querySelector('header.header');
-        if (!header) return;
+        if (!header || header.dataset.rrcMegaMenuInit === 'true') return;
+        header.dataset.rrcMegaMenuInit = 'true';
 
         // 1. Locate NRI dropdown elements
         const nriContainer = header.querySelector('.dropdown:has(.dropdown-menu-nri)') ||
@@ -28,54 +227,42 @@
             if (!nriMenu.id) nriMenu.id = 'nriMenu';
             nriMenu.setAttribute('aria-labelledby', 'nriDropdown');
 
-            // Remove any legacy category headers in NRI dropdown
-            nriMenu.querySelectorAll('.dropdown-header').forEach(el => el.remove());
+            const currentPath = normalizePath(window.location.pathname);
+            const activeItem = nriMenu.querySelector('.dropdown-item.active, .dropdown-item.active-item, .dropdown-item.text-gold');
+            const activeHref = activeItem ? activeItem.getAttribute('href') : null;
 
-            // Standardize NRI Services Mega Menu: Guarantee all 21 NRI services in 2 balanced columns without category headers
-            if (!nriMenu.querySelector('.nri-column-wrap') || nriMenu.querySelectorAll('.dropdown-item').length < 21) {
-                const activeItem = nriMenu.querySelector('.dropdown-item.active, .dropdown-item.active-item, .dropdown-item.text-gold');
-                const activeHref = activeItem ? activeItem.getAttribute('href') : null;
-                const currentPath = window.location.pathname.replace(/\/$/, '').replace(/\.html$/, '');
-
-                nriMenu.innerHTML = `
-                        <li class="nri-column-wrap">
-                            <a class="dropdown-item text-uppercase" href="/oci-card-assistance">OCI Card &amp; Ancestry Assistance</a>
-                            <a class="dropdown-item text-uppercase" href="/wills-probate-estate-administration">Wills, Probate &amp; Estate Administration</a>
-                            <a class="dropdown-item text-uppercase" href="/nri-landlord-tenant-eviction/">Landlord–Tenant &amp; Eviction</a>
-                            <a class="dropdown-item text-uppercase" href="/nri-rera-builder-disputes/">RERA &amp; Builder Disputes</a>
-                            <a class="dropdown-item text-uppercase" href="/nri-property-disputes">Property Disputes</a>
-                            <a class="dropdown-item text-uppercase" href="/nri-power-of-attorney">Power of Attorney</a>
-                            <a class="dropdown-item text-uppercase" href="/nri-tax-return-filing/">NRI Tax Return Filing</a>
-                            <a class="dropdown-item text-uppercase" href="/us-india-documentation-services/">U.S.–India Documentation</a>
-                            <a class="dropdown-item text-uppercase" href="/immigration-services/">Immigration &amp; Visa Advisory</a>
-                            <a class="dropdown-item text-uppercase" href="/translation-services/">Certified Legal Translations</a>
-                            <a class="dropdown-item text-uppercase" href="/nri-business-commercial-advisory/">Business &amp; Commercial Advisory</a>
-                        </li>
-                        <li class="nri-column-wrap">
-                            <a class="dropdown-item text-uppercase" href="/nri-criminal-case">Criminal Cases</a>
-                            <a class="dropdown-item text-uppercase" href="/nri-family-matrimonial">Family &amp; Matrimonial</a>
-                            <a class="dropdown-item text-uppercase" href="/nri-tax-dispute-resolution/">NRI Tax Dispute Resolution</a>
-                            <a class="dropdown-item text-uppercase" href="/trademark-filing-registration/">Trademark Filing &amp; Registration</a>
-                            <a class="dropdown-item text-uppercase" href="/copyright-filing-registration/">Copyright Filing &amp; Registration</a>
-                            <a class="dropdown-item text-uppercase" href="/patent-filing-registration/">Patent Filing &amp; Registration</a>
-                            <a class="dropdown-item text-uppercase" href="/industrial-design-registration/">Industrial Design Filing &amp; Registration</a>
-                            <a class="dropdown-item text-uppercase" href="/gst-registration-services/">GST Registration &amp; Compliance</a>
-                            <a class="dropdown-item text-uppercase" href="/msme-udyam-registration/">MSME / Udyam Registration</a>
-                            <a class="dropdown-item text-uppercase" href="/startup-india-dpiit-recognition/">Startup India / DPIIT Recognition</a>
-                        </li>
-                    `;
-
+            // Upgrade or standardize to the 5-category 2-column mega menu
+            if (!nriMenu.querySelector('.nri-category-group') || nriMenu.querySelectorAll('.dropdown-item').length !== 21) {
+                nriMenu.innerHTML = buildDesktopNriMenuHtml(activeHref, currentPath);
+            } else {
                 nriMenu.querySelectorAll('.dropdown-item').forEach(link => {
-                    const href = (link.getAttribute('href') || '').replace(/\/$/, '').replace(/\.html$/, '');
-                    if ((activeHref && link.getAttribute('href') === activeHref) ||
-                        (href && href === currentPath && currentPath !== '')) {
-                        link.classList.add('active', 'text-gold', 'fw-bold');
+                    link.classList.remove('text-uppercase');
+                    if (isItemActive(link.getAttribute('href'), activeHref, currentPath)) {
+                        link.classList.add('active');
                     }
                 });
-            } else {
-                // Ensure headers removed even if 21 items already exist
-                nriMenu.querySelectorAll('.dropdown-header').forEach(el => el.remove());
             }
+        }
+
+        function clampMenuToViewport(menu, cssVar) {
+            if (!menu || window.innerWidth < 992) return;
+            menu.style.setProperty(cssVar, '0px');
+            const rect = menu.getBoundingClientRect();
+            if (!rect.width) return;
+            const margin = 16;
+            let shift = 0;
+            if (rect.left < margin) {
+                shift = margin - rect.left;
+            } else if (rect.right > window.innerWidth - margin) {
+                shift = (window.innerWidth - margin) - rect.right;
+            }
+            if (shift !== 0) {
+                menu.style.setProperty(cssVar, Math.round(shift) + 'px');
+            }
+        }
+
+        function clampNriMenuPosition() {
+            clampMenuToViewport(nriMenu, '--nri-shift');
         }
 
         // 2. Locate Practice Areas dropdown elements & auto-split fallback
@@ -127,6 +314,9 @@
         if (practiceMenu) {
             if (!practiceMenu.id) practiceMenu.id = 'practiceMenu';
             practiceMenu.setAttribute('aria-labelledby', 'practiceDropdown');
+            practiceMenu.querySelectorAll('.dropdown-item').forEach(link => {
+                link.classList.remove('text-uppercase', 'fw-bold');
+            });
         }
 
         // 3. Locate Legal Partners dropdown elements & auto-dropdown fallback
@@ -160,8 +350,8 @@
                 partnersMenu.id = 'partnersMenu';
                 partnersMenu.setAttribute('aria-labelledby', 'partnersDropdown');
                 partnersMenu.innerHTML = `
-                    <li><a class="dropdown-item text-uppercase" href="/partners.html">Legal Partners Network</a></li>
-                    <li><a class="dropdown-item text-uppercase" href="/international-professional-associates.html">International Professional Associates</a></li>
+                    <li><a class="dropdown-item" href="/partners.html">Legal Partners Network</a></li>
+                    <li><a class="dropdown-item" href="/international-professional-associates.html">International Professional Associates</a></li>
                 `;
                 partnersContainer.appendChild(partnersMenu);
             }
@@ -169,12 +359,13 @@
             // Standardize / Active item highlighting
             const currentPath = window.location.pathname.replace(/\/$/, '');
             partnersMenu.querySelectorAll('.dropdown-item').forEach(link => {
+                link.classList.remove('text-uppercase', 'fw-bold');
                 const href = (link.getAttribute('href') || '').replace(/\/$/, '').replace('.html', '');
                 const normCurrent = currentPath.replace('.html', '');
                 if ((href && href === normCurrent && normCurrent !== '') ||
                     (normCurrent.includes('international-professional-associates') && link.getAttribute('href').includes('international-professional-associates')) ||
                     (normCurrent.endsWith('partners') && link.getAttribute('href').endsWith('partners.html'))) {
-                    link.classList.add('active', 'text-gold', 'fw-bold');
+                    link.classList.add('active');
                 }
             });
         }
@@ -189,8 +380,10 @@
             if (target === 'nri-services') {
                 // Open NRI Services
                 if (nriMenu) {
+                    nriMenu.removeAttribute('data-bs-popper');
                     nriMenu.classList.add('is-active', 'show');
                     nriMenu.classList.remove('is-closed');
+                    requestAnimationFrame(() => clampMenuToViewport(nriMenu, '--nri-shift'));
                 }
                 if (nriToggle) nriToggle.setAttribute('aria-expanded', 'true');
 
@@ -211,8 +404,10 @@
             } else if (target === 'practice-areas') {
                 // Open Practice Areas
                 if (practiceMenu) {
+                    practiceMenu.removeAttribute('data-bs-popper');
                     practiceMenu.classList.add('is-active', 'show');
                     practiceMenu.classList.remove('is-closed');
+                    requestAnimationFrame(() => clampMenuToViewport(practiceMenu, '--practice-shift'));
                 }
                 if (practiceArrowToggle) practiceArrowToggle.setAttribute('aria-expanded', 'true');
 
@@ -233,8 +428,12 @@
             } else if (target === 'partners') {
                 // Open Partners Menu
                 if (partnersMenu) {
+                    partnersMenu.removeAttribute('data-bs-popper');
+                    partnersMenu.style.removeProperty('transform');
+                    partnersMenu.style.removeProperty('inset');
                     partnersMenu.classList.add('is-active', 'show');
                     partnersMenu.classList.remove('is-closed');
+                    requestAnimationFrame(() => clampMenuToViewport(partnersMenu, '--partners-shift'));
                 }
                 if (partnersToggle) partnersToggle.setAttribute('aria-expanded', 'true');
 
@@ -276,7 +475,8 @@
         // Expose state controller globally for testing & external inspection
         window.__rrcMegaMenu = {
             getActiveMenu: () => activeMenu,
-            setActiveMenu: setActiveMenu
+            setActiveMenu: setActiveMenu,
+            clampNriMenuPosition: clampNriMenuPosition
         };
 
         // --- CLICK INTERACTIONS ---
@@ -323,27 +523,35 @@
         if (partnersToggle) {
             partnersToggle.addEventListener('click', function (e) {
                 if (this.closest('.mobile-menu') || this.closest('#mobileMenu')) return;
-                // If on mobile or simple tap
-                if (window.innerWidth < 992) {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    if (activeMenu === 'partners') {
-                        setActiveMenu(null);
-                    } else {
-                        setActiveMenu('partners');
-                    }
+                e.preventDefault();
+                e.stopPropagation();
+                e.stopImmediatePropagation();
+
+                if (activeMenu === 'partners') {
+                    setActiveMenu(null);
+                } else {
+                    setActiveMenu('partners');
                 }
             });
         }
 
-        // --- HOVER INTERACTIONS ---
+        // --- HOVER & FOCUS INTERACTIONS ---
         if (nriContainer) {
             nriContainer.addEventListener('mouseenter', function () {
                 if (activeMenu === null) {
-                    if (nriMenu) nriMenu.classList.remove('is-closed');
+                    if (nriMenu) {
+                        nriMenu.classList.remove('is-closed');
+                        requestAnimationFrame(() => clampMenuToViewport(nriMenu, '--nri-shift'));
+                    }
                     if (nriToggle) nriToggle.setAttribute('aria-expanded', 'true');
                     if (practiceMenu) practiceMenu.classList.add('is-closed');
                     if (partnersMenu) partnersMenu.classList.add('is-closed');
+                }
+            });
+
+            nriContainer.addEventListener('focusin', function () {
+                if (nriMenu && !nriMenu.classList.contains('is-closed')) {
+                    requestAnimationFrame(() => clampMenuToViewport(nriMenu, '--nri-shift'));
                 }
             });
 
@@ -355,10 +563,25 @@
             });
         }
 
+        window.addEventListener('resize', function () {
+            if (nriMenu && (activeMenu === 'nri-services' || nriMenu.classList.contains('show'))) {
+                clampMenuToViewport(nriMenu, '--nri-shift');
+            }
+            if (practiceMenu && (activeMenu === 'practice-areas' || practiceMenu.classList.contains('show'))) {
+                clampMenuToViewport(practiceMenu, '--practice-shift');
+            }
+            if (partnersMenu && (activeMenu === 'partners' || partnersMenu.classList.contains('show'))) {
+                clampMenuToViewport(partnersMenu, '--partners-shift');
+            }
+        });
+
         if (practiceContainer) {
             practiceContainer.addEventListener('mouseenter', function () {
                 if (activeMenu === null) {
-                    if (practiceMenu) practiceMenu.classList.remove('is-closed');
+                    if (practiceMenu) {
+                        practiceMenu.classList.remove('is-closed');
+                        requestAnimationFrame(() => clampMenuToViewport(practiceMenu, '--practice-shift'));
+                    }
                     if (practiceArrowToggle) practiceArrowToggle.setAttribute('aria-expanded', 'true');
                     if (nriMenu) nriMenu.classList.add('is-closed');
                     if (partnersMenu) partnersMenu.classList.add('is-closed');
@@ -377,8 +600,12 @@
             partnersContainer.addEventListener('mouseenter', function () {
                 if (activeMenu === null) {
                     if (partnersMenu) {
+                        partnersMenu.removeAttribute('data-bs-popper');
+                        partnersMenu.style.removeProperty('transform');
+                        partnersMenu.style.removeProperty('inset');
                         partnersMenu.classList.remove('is-closed');
                         partnersMenu.classList.add('show');
+                        requestAnimationFrame(() => clampMenuToViewport(partnersMenu, '--partners-shift'));
                     }
                     if (partnersToggle) partnersToggle.setAttribute('aria-expanded', 'true');
                     if (nriMenu) nriMenu.classList.add('is-closed');
@@ -396,105 +623,92 @@
 
         // Close on clicking outside header
         document.addEventListener('click', function (e) {
-                if (!header.contains(e.target)) {
-                    setActiveMenu(null);
-                }
-            });
+            if (!header.contains(e.target)) {
+                setActiveMenu(null);
+            }
+        });
 
         // Close on ESC key
         document.addEventListener('keydown', function (e) {
             if (e.key === 'Escape') {
-                    if (activeMenu !== null) {
-                        const prev = activeMenu;
-                        setActiveMenu(null);
-                        if (prev === 'nri-services' && nriToggle) nriToggle.focus();
-                        if (prev === 'practice-areas' && practiceArrowToggle) practiceArrowToggle.focus();
-                        if (prev === 'partners' && partnersToggle) partnersToggle.focus();
-                    }
+                if (activeMenu !== null) {
+                    const prev = activeMenu;
+                    setActiveMenu(null);
+                    if (prev === 'nri-services' && nriToggle) nriToggle.focus();
+                    if (prev === 'practice-areas' && practiceArrowToggle) practiceArrowToggle.focus();
+                    if (prev === 'partners' && partnersToggle) partnersToggle.focus();
                 }
-    });
+            }
+        });
 
-    // Bootstrap dropdown hide integration
-    if (practiceMenu) {
-        practiceMenu.addEventListener('hidden.bs.dropdown', function () {
-            if (activeMenu === 'practice-areas') setActiveMenu(null);
-        });
-    }
-    if (nriMenu) {
-        nriMenu.addEventListener('hidden.bs.dropdown', function () {
-            if (activeMenu === 'nri-services') setActiveMenu(null);
-        });
-    }
-    if (partnersMenu) {
-        partnersMenu.addEventListener('hidden.bs.dropdown', function () {
-            if (activeMenu === 'partners') setActiveMenu(null);
-        });
-    }
+        // Bootstrap dropdown hide integration
+        if (practiceMenu) {
+            practiceMenu.addEventListener('hidden.bs.dropdown', function () {
+                if (activeMenu === 'practice-areas') setActiveMenu(null);
+            });
+        }
+        if (nriMenu) {
+            nriMenu.addEventListener('hidden.bs.dropdown', function () {
+                if (activeMenu === 'nri-services') setActiveMenu(null);
+            });
+        }
+        if (partnersMenu) {
+            partnersMenu.addEventListener('hidden.bs.dropdown', function () {
+                if (activeMenu === 'partners') setActiveMenu(null);
+            });
+        }
 
-    // Link Navigation closes menu
-    header.addEventListener('click', function (e) {
+        // Link Navigation closes menu
+        header.addEventListener('click', function (e) {
             if (e.target.closest('.dropdown-menu-nri a, .dropdown-menu-practice a, .dropdown-menu-partners a')) {
                 setActiveMenu(null);
             }
-        });
-        document.querySelectorAll('.dropdown-menu-nri a, .dropdown-menu-practice a, .dropdown-menu-partners a').forEach(link => {
-            link.addEventListener('click', function () {
-                setActiveMenu(null);
-            });
         });
 
         // --- MOBILE DRAWER ACCORDIONS ---
         const mobileDrawer = document.getElementById('mobileMenu') || document.querySelector('.mobile-menu');
         if (mobileDrawer) {
-            // Guarantee all 21 NRI Services exist in mobile drawer without category headings
-            const mNriItemsHtml = `
-                    <a class="m-sub-item" href="/oci-card-assistance">OCI Card &amp; Ancestry Assistance</a>
-                    <a class="m-sub-item" href="/wills-probate-estate-administration">Wills, Probate &amp; Estate Administration</a>
-                    <a class="m-sub-item" href="/nri-landlord-tenant-eviction/">Landlord–Tenant &amp; Eviction</a>
-                    <a class="m-sub-item" href="/nri-rera-builder-disputes/">RERA &amp; Builder Disputes</a>
-                    <a class="m-sub-item" href="/nri-property-disputes">Property Disputes</a>
-                    <a class="m-sub-item" href="/nri-power-of-attorney">Power of Attorney</a>
-                    <a class="m-sub-item" href="/nri-tax-return-filing/">NRI Tax Return Filing</a>
-                    <a class="m-sub-item" href="/us-india-documentation-services/">U.S.–India Documentation</a>
-                    <a class="m-sub-item" href="/immigration-services/">Immigration &amp; Visa Advisory</a>
-                    <a class="m-sub-item" href="/translation-services/">Certified Legal Translations</a>
-                    <a class="m-sub-item" href="/nri-business-commercial-advisory/">Business &amp; Commercial Advisory</a>
-                    <a class="m-sub-item" href="/nri-criminal-case">Criminal Cases</a>
-                    <a class="m-sub-item" href="/nri-family-matrimonial">Family &amp; Matrimonial</a>
-                    <a class="m-sub-item" href="/nri-tax-dispute-resolution/">NRI Tax Dispute Resolution</a>
-                    <a class="m-sub-item" href="/trademark-filing-registration/">Trademark Filing &amp; Registration</a>
-                    <a class="m-sub-item" href="/copyright-filing-registration/">Copyright Filing &amp; Registration</a>
-                    <a class="m-sub-item" href="/patent-filing-registration/">Patent Filing &amp; Registration</a>
-                    <a class="m-sub-item" href="/industrial-design-registration/">Industrial Design Filing &amp; Registration</a>
-                    <a class="m-sub-item" href="/gst-registration-services/">GST Registration &amp; Compliance</a>
-                    <a class="m-sub-item" href="/msme-udyam-registration/">MSME / Udyam Registration</a>
-                    <a class="m-sub-item" href="/startup-india-dpiit-recognition/">Startup India / DPIIT Recognition</a>
-                `;
+            const currentPath = normalizePath(window.location.pathname);
             let mNriMenuEl = mobileDrawer.querySelector('#mNriMenu');
+
             if (!mNriMenuEl) {
                 const practiceDropdown = mobileDrawer.querySelector('#mPracticeMenu')?.closest('.m-dropdown');
                 if (practiceDropdown) {
                     const nriDropdown = document.createElement('div');
                     nriDropdown.className = 'm-dropdown';
                     nriDropdown.innerHTML = `
-                        <a class="m-link m-trigger" href="/nri-services.html">
-                            NRI Services <i class="fa fa-chevron-down ms-2"></i>
+                        <a class="m-link m-trigger" href="/nri-services.html" aria-expanded="false" aria-controls="mNriMenu">
+                            NRI Services <i class="fa fa-chevron-down ms-2" aria-hidden="true"></i>
                         </a>
-                        <div class="m-submenu" id="mNriMenu">${mNriItemsHtml}</div>
+                        <div class="m-submenu m-nri-submenu" id="mNriMenu">${buildMobileNriCategoriesHtml(null, currentPath)}</div>
                     `;
                     practiceDropdown.parentNode.insertBefore(nriDropdown, practiceDropdown);
                     mNriMenuEl = nriDropdown.querySelector('#mNriMenu');
                 }
-            } else if (mNriMenuEl.querySelectorAll('.m-sub-item').length < 21) {
-                const activeMobHref = mNriMenuEl.querySelector('.m-sub-item.active, .m-sub-item.text-gold')?.getAttribute('href');
-                mNriMenuEl.innerHTML = mNriItemsHtml;
-                const normPath = window.location.pathname.replace(/\/$/, '').replace(/\.html$/, '');
-                mNriMenuEl.querySelectorAll('.m-sub-item').forEach(link => {
-                    const hrefNorm = (link.getAttribute('href') || '').replace(/\/$/, '').replace(/\.html$/, '');
-                    if ((activeMobHref && link.getAttribute('href') === activeMobHref) || (hrefNorm && hrefNorm === normPath && normPath !== '')) {
-                        link.classList.add('active', 'text-gold', 'fw-bold');
-                    }
-                });
+            } else {
+                mNriMenuEl.classList.add('m-nri-submenu');
+                const activeMobEl = mNriMenuEl.querySelector('.m-sub-item.active, .m-sub-item.text-gold');
+                const activeMobHref = activeMobEl ? activeMobEl.getAttribute('href') : null;
+
+                if (!mNriMenuEl.querySelector('.m-nri-category') || mNriMenuEl.querySelectorAll('.m-sub-item').length !== 21) {
+                    mNriMenuEl.innerHTML = buildMobileNriCategoriesHtml(activeMobHref, currentPath);
+                } else {
+                    mNriMenuEl.querySelectorAll('.m-sub-item').forEach(link => {
+                        if (isItemActive(link.getAttribute('href'), activeMobHref, currentPath)) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+
+                // Ensure NRI accordion & nested category panels start collapsed cleanly on load
+                mNriMenuEl.classList.remove('active', 'show');
+                collapseNestedNriCategories(mNriMenuEl);
+                const mNriTrigger = mNriMenuEl.previousElementSibling;
+                if (mNriTrigger && mNriTrigger.classList.contains('m-trigger')) {
+                    mNriTrigger.classList.remove('active');
+                    mNriTrigger.setAttribute('aria-expanded', 'false');
+                    mNriTrigger.setAttribute('aria-controls', 'mNriMenu');
+                }
             }
 
             // Guarantee Legal Partners exists in mobile drawer as accordion
@@ -520,7 +734,6 @@
             }
 
             // Highlight active item in mobile drawer if on current page
-            const currentPath = window.location.pathname.replace(/\/$/, '').replace('.html', '');
             if (currentPath.includes('international-professional-associates')) {
                 const activeMob = mobileDrawer.querySelector('a[href*="international-professional-associates"]');
                 if (activeMob) {
@@ -535,44 +748,7 @@
                 }
             }
 
-            // Accordion interactions with 180deg chevron rotation (capture phase prevents double-toggle with inline/legacy scripts)
-            if (mobileDrawer.dataset.megaMenuAccordionInit !== 'true') {
-                mobileDrawer.dataset.megaMenuAccordionInit = 'true';
-
-                mobileDrawer.querySelectorAll('.m-trigger i').forEach(ic => {
-                    ic.style.transition = 'transform 0.25s ease';
-                });
-
-                mobileDrawer.addEventListener('click', function (e) {
-                    const trigger = e.target.closest('.m-trigger');
-                    if (!trigger || !mobileDrawer.contains(trigger)) return;
-
-                    const submenu = trigger.nextElementSibling;
-                    if (!submenu || !submenu.classList.contains('m-submenu')) return;
-
-                    e.preventDefault();
-                    e.stopPropagation();
-                    e.stopImmediatePropagation();
-
-                    const icon = trigger.querySelector('i');
-                    const wasActive = submenu.classList.contains('active') || submenu.classList.contains('show');
-
-                    // Collapse all accordions in mobile drawer
-                    mobileDrawer.querySelectorAll('.m-submenu').forEach(sub => {
-                        sub.classList.remove('active', 'show');
-                    });
-                    mobileDrawer.querySelectorAll('.m-trigger i').forEach(ic => {
-                        ic.style.transition = 'transform 0.25s ease';
-                        ic.style.transform = 'rotate(0deg)';
-                    });
-
-                    // Toggle selected accordion
-                    if (!wasActive) {
-                        submenu.classList.add('active', 'show');
-                        if (icon) icon.style.transform = 'rotate(180deg)';
-                    }
-                }, true);
-            }
+            bindMobileAccordionHandler(mobileDrawer);
         }
     }
 

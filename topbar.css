@@ -1,6 +1,25 @@
 @import url("https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css");
 
 /* =========================================================
+   SHARED DROPDOWN TYPOGRAPHY TOKENS
+   Consistent across NRI Services, Practice Areas, and Legal Partners
+   ========================================================= */
+:root {
+    --rrc-dropdown-font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --rrc-dropdown-link-size: 14px;
+    --rrc-dropdown-link-weight: 600;
+    --rrc-dropdown-link-line-height: 1.5;
+    --rrc-dropdown-link-letter-spacing: 0;
+    --rrc-dropdown-link-padding: 9px 12px;
+    --rrc-dropdown-link-radius: 4px;
+    --rrc-dropdown-link-color: #FFFFFF;
+    --rrc-dropdown-link-hover-color: #FED488;
+    --rrc-dropdown-link-hover-bg: rgba(201, 162, 77, 0.14);
+    --rrc-dropdown-link-active-bg: rgba(201, 162, 77, 0.18);
+    --rrc-dropdown-accent: #C9A24D;
+}
+
+/* =========================================================
    RRC LAW ASSOCIATES TOP BAR
 ========================================================== */
 
@@ -418,8 +437,8 @@ body {
 @media (min-width: 992px) {
 
     /* Shared Base Dropdown Mega-Menu Geometry & Aesthetics */
-    .dropdown-menu-nri,
-    .dropdown-menu-practice {
+    .header .dropdown-menu.dropdown-menu-nri,
+    .header .dropdown-menu.dropdown-menu-practice {
         max-width: calc(100vw - 32px) !important;
         max-height: calc(100vh - 140px) !important;
         overflow-y: auto !important;
@@ -438,19 +457,22 @@ body {
         z-index: 1250 !important;
     }
 
-    /* Practice Areas: 11 items in 2 balanced columns (6 rows x 2 cols) */
-    .dropdown-menu-practice {
+    /* Practice Areas: 2 balanced columns (7 rows x 2 cols), compact width */
+    .header .dropdown-menu.dropdown-menu-practice {
+        --practice-shift: 0px;
         width: 580px !important;
+        min-width: 0 !important;
         display: none;
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        grid-template-rows: repeat(6, auto) !important;
+        grid-template-rows: repeat(7, auto) !important;
         grid-auto-flow: column !important;
         column-gap: 24px !important;
         row-gap: 4px !important;
+        transform: translateX(calc(-50% + var(--practice-shift, 0px))) !important;
     }
 
     /* Elegant Vertical Column Divider for Practice Areas */
-    .dropdown-menu-practice::after {
+    .header .dropdown-menu.dropdown-menu-practice::after {
         content: "" !important;
         position: absolute !important;
         top: 16px !important;
@@ -461,88 +483,167 @@ body {
         pointer-events: none !important;
     }
 
-    /* NRI Services: 12 items in 2 balanced columns (Side-by-side, no vertical scrollbar) */
-    .dropdown-menu-nri {
-        width: 720px !important;
+    /* NRI Services: Categorized 2-Column Mega Menu (5 categories, 21 Title Case links) */
+    .header .dropdown-menu.dropdown-menu-nri {
+        --nri-shift: 0px;
+        width: 750px !important;
         max-width: calc(100vw - 32px) !important;
-        max-height: none !important;
-        overflow-y: visible !important;
+        max-height: calc(100vh - 130px) !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
         display: none;
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
         grid-template-rows: auto !important;
         grid-auto-flow: row !important;
-        column-gap: 28px !important;
+        column-gap: 32px !important;
         row-gap: 0 !important;
-        padding: 16px 20px !important;
+        align-items: start !important;
+        padding: 16px 22px !important;
+        border-radius: 8px !important;
+        background-color: #000000 !important;
+        border: 1px solid rgba(201, 162, 77, 0.85) !important;
+        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65) !important;
+        left: 50% !important;
+        transform: translateX(calc(-50% + var(--nri-shift, 0px))) !important;
+        min-width: 0 !important;
     }
 
-    .dropdown-menu-nri>.nri-column-wrap {
+    .header .dropdown-menu.dropdown-menu-nri>.nri-column-wrap {
         display: flex !important;
         flex-direction: column !important;
-        gap: 2px !important;
+        gap: 0 !important;
         list-style: none !important;
         margin: 0 !important;
         padding: 0 !important;
         width: 100% !important;
+        min-width: 0 !important;
     }
 
-    .dropdown-menu-nri>.nri-column-wrap:first-child {
+    .header .dropdown-menu.dropdown-menu-nri>.nri-column-wrap:first-child {
         grid-column: 1 !important;
         grid-row: 1 !important;
     }
 
-    .dropdown-menu-nri>.nri-column-wrap:last-child {
+    .header .dropdown-menu.dropdown-menu-nri>.nri-column-wrap:last-child {
         grid-column: 2 !important;
         grid-row: 1 !important;
     }
 
-    .dropdown-menu-nri .dropdown-header {
-        display: none !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        border: none !important;
-        height: 0 !important;
-        visibility: hidden !important;
+    .header .dropdown-menu.dropdown-menu-nri .nri-category-group {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        min-width: 0 !important;
     }
 
-    /* Fallback for flat list structure */
-    .dropdown-menu-nri:not(:has(.nri-column-wrap)) {
+    .header .dropdown-menu.dropdown-menu-nri .nri-category-group+.nri-category-group {
+        margin-top: 10px !important;
+        padding-top: 10px !important;
+        border-top: 1px solid rgba(201, 162, 77, 0.18) !important;
+    }
+
+    .header .dropdown-menu.dropdown-menu-nri .nri-category-heading {
+        font-family: var(--rrc-dropdown-font-family) !important;
+        font-size: 12px !important;
+        font-weight: 700 !important;
+        color: var(--rrc-dropdown-accent) !important;
+        text-transform: none !important;
+        letter-spacing: 0.02em !important;
+        line-height: 1.4 !important;
+        padding: 0 12px 5px 12px !important;
+        margin: 0 0 5px 0 !important;
+        border-bottom: 1px solid rgba(201, 162, 77, 0.28) !important;
+        cursor: default !important;
+        user-select: none !important;
+        pointer-events: none !important;
+    }
+
+    .header .dropdown-menu.dropdown-menu-nri .nri-category-links {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 1px !important;
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    /* Fallback for legacy flat list structure if encountered */
+    .header .dropdown-menu.dropdown-menu-nri:not(:has(.nri-column-wrap)) {
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
         grid-template-rows: repeat(6, auto) !important;
         grid-auto-flow: column !important;
     }
 
     /* Vertical Column Divider */
-    .dropdown-menu-nri::after {
+    .header .dropdown-menu.dropdown-menu-nri::after {
         content: "" !important;
         position: absolute !important;
-        top: 16px !important;
-        bottom: 16px !important;
+        top: 18px !important;
+        bottom: 18px !important;
         left: 50% !important;
         width: 1px !important;
-        background: rgba(201, 164, 77, 0.2) !important;
+        background: linear-gradient(180deg, rgba(201, 162, 77, 0.08) 0%, rgba(201, 162, 77, 0.28) 20%, rgba(201, 162, 77, 0.28) 80%, rgba(201, 162, 77, 0.08) 100%) !important;
         pointer-events: none !important;
     }
 
+    /* Legal Partners: Compact Dropdown Container */
+    .header .dropdown.partners-dropdown-container {
+        display: inline-flex !important;
+        align-items: center !important;
+        position: relative !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        flex-shrink: 0 !important;
+    }
+
+    .header .dropdown-menu.dropdown-menu-partners {
+        --partners-shift: 0px;
+        min-width: 290px !important;
+        width: max-content !important;
+        max-width: min(350px, calc(100vw - 32px)) !important;
+        background-color: #000000 !important;
+        border: 1px solid #C9A24D !important;
+        border-radius: 6px !important;
+        padding: 10px 8px !important;
+        box-shadow: 0 14px 35px rgba(0, 0, 0, 0.5) !important;
+        position: absolute !important;
+        top: calc(100% + 15px) !important;
+        left: 0 !important;
+        transform: translateX(var(--partners-shift, 0px)) !important;
+        z-index: 1250 !important;
+        display: none;
+        list-style: none !important;
+        margin: 0 !important;
+    }
+
     /* Open Display States */
-    .dropdown-menu-nri.is-active,
-    .dropdown-menu-practice.is-active,
-    .dropdown-menu-nri.show,
-    .dropdown-menu-practice.show,
-    .header .dropdown:hover>.dropdown-menu-nri:not(.is-closed),
-    .header .dropdown:focus-within>.dropdown-menu-nri:not(.is-closed),
-    .header .dropdown:hover>.dropdown-menu-practice:not(.is-closed),
-    .header .dropdown:focus-within>.dropdown-menu-practice:not(.is-closed) {
+    .header .dropdown-menu.dropdown-menu-nri.is-active,
+    .header .dropdown-menu.dropdown-menu-practice.is-active,
+    .header .dropdown-menu.dropdown-menu-nri.show,
+    .header .dropdown-menu.dropdown-menu-practice.show,
+    .header .dropdown:hover>.dropdown-menu.dropdown-menu-nri:not(.is-closed),
+    .header .dropdown:focus-within>.dropdown-menu.dropdown-menu-nri:not(.is-closed),
+    .header .dropdown:hover>.dropdown-menu.dropdown-menu-practice:not(.is-closed),
+    .header .dropdown:focus-within>.dropdown-menu.dropdown-menu-practice:not(.is-closed) {
         display: grid !important;
     }
 
+    .header .dropdown-menu.dropdown-menu-partners.is-active,
+    .header .dropdown-menu.dropdown-menu-partners.show,
+    .header .dropdown:hover>.dropdown-menu.dropdown-menu-partners:not(.is-closed),
+    .header .dropdown:focus-within>.dropdown-menu.dropdown-menu-partners:not(.is-closed) {
+        display: block !important;
+    }
+
     /* Closed Suppression State (Guarantees zero simultaneous display) */
-    .header .dropdown>.dropdown-menu-nri.is-closed,
-    .header .dropdown>.dropdown-menu-practice.is-closed,
-    .header .dropdown:hover>.dropdown-menu-nri.is-closed,
-    .header .dropdown:hover>.dropdown-menu-practice.is-closed,
-    .dropdown-menu-nri.is-closed,
-    .dropdown-menu-practice.is-closed {
+    .header .dropdown>.dropdown-menu.dropdown-menu-nri.is-closed,
+    .header .dropdown>.dropdown-menu.dropdown-menu-practice.is-closed,
+    .header .dropdown>.dropdown-menu.dropdown-menu-partners.is-closed,
+    .header .dropdown:hover>.dropdown-menu.dropdown-menu-nri.is-closed,
+    .header .dropdown:hover>.dropdown-menu.dropdown-menu-practice.is-closed,
+    .header .dropdown:hover>.dropdown-menu.dropdown-menu-partners.is-closed,
+    .header .dropdown-menu.dropdown-menu-nri.is-closed,
+    .header .dropdown-menu.dropdown-menu-practice.is-closed,
+    .header .dropdown-menu.dropdown-menu-partners.is-closed {
         display: none !important;
     }
 
@@ -558,62 +659,104 @@ body {
         background: transparent !important;
     }
 
+    .header .dropdown-menu-partners::before {
+        content: "" !important;
+        position: absolute !important;
+        top: -20px !important;
+        left: 0 !important;
+        width: 100% !important;
+        height: 20px !important;
+        background: transparent !important;
+    }
+
     .dropdown-menu-nri>li,
-    .dropdown-menu-practice>li {
+    .dropdown-menu-practice>li,
+    .dropdown-menu-partners>li {
         list-style: none !important;
         margin: 0 !important;
         padding: 0 !important;
         display: flex !important;
     }
 
-    /* Unified Menu Item Typography & Sizing */
-    .dropdown-menu-nri .dropdown-item,
-    .dropdown-menu-practice .dropdown-item {
-        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif !important;
-        font-size: 14px !important;
-        font-weight: 500 !important;
-        color: #FFFFFF !important;
-        padding: 9px 12px !important;
-        border-radius: 4px !important;
-        text-transform: uppercase !important;
-        letter-spacing: 0.3px !important;
+    /* Shared Clickable Link Typography Across All Three Dropdowns */
+    .header .dropdown-menu.dropdown-menu-nri .dropdown-item,
+    .header .dropdown-menu.dropdown-menu-practice .dropdown-item,
+    .header .dropdown-menu.dropdown-menu-partners .dropdown-item {
+        font-family: var(--rrc-dropdown-font-family) !important;
+        font-size: var(--rrc-dropdown-link-size) !important;
+        font-weight: var(--rrc-dropdown-link-weight) !important;
+        line-height: var(--rrc-dropdown-link-line-height) !important;
+        letter-spacing: var(--rrc-dropdown-link-letter-spacing) !important;
+        text-transform: none !important;
+        padding: var(--rrc-dropdown-link-padding) !important;
+        border-radius: var(--rrc-dropdown-link-radius) !important;
+        color: var(--rrc-dropdown-link-color) !important;
         white-space: normal !important;
-        line-height: 1.5 !important;
+        overflow-wrap: break-word !important;
         display: flex !important;
         align-items: center !important;
         width: 100% !important;
         background-color: transparent !important;
-        border-left: 2.5px solid transparent !important;
+        border-left: 2px solid transparent !important;
+        text-decoration: none !important;
         transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, transform 0.15s ease !important;
     }
 
-    /* Unified Hover and Focus States */
-    .dropdown-menu-nri .dropdown-item:hover,
-    .dropdown-menu-nri .dropdown-item:focus,
-    .dropdown-menu-practice .dropdown-item:hover,
-    .dropdown-menu-practice .dropdown-item:focus {
-        background-color: #1C1C1C !important;
-        color: #FED488 !important;
-        border-left-color: #C9A24D !important;
+    /* Consistent Hover & Focus-Visible States */
+    .header .dropdown-menu.dropdown-menu-nri .dropdown-item:hover,
+    .header .dropdown-menu.dropdown-menu-nri .dropdown-item:focus,
+    .header .dropdown-menu.dropdown-menu-nri .dropdown-item:focus-visible,
+    .header .dropdown-menu.dropdown-menu-practice .dropdown-item:hover,
+    .header .dropdown-menu.dropdown-menu-practice .dropdown-item:focus,
+    .header .dropdown-menu.dropdown-menu-practice .dropdown-item:focus-visible,
+    .header .dropdown-menu.dropdown-menu-partners .dropdown-item:hover,
+    .header .dropdown-menu.dropdown-menu-partners .dropdown-item:focus,
+    .header .dropdown-menu.dropdown-menu-partners .dropdown-item:focus-visible {
+        background-color: var(--rrc-dropdown-link-hover-bg) !important;
+        color: var(--rrc-dropdown-link-hover-color) !important;
+        border-left-color: var(--rrc-dropdown-accent) !important;
+        padding: var(--rrc-dropdown-link-padding) !important;
         transform: translateX(3px) !important;
     }
 
-    /* Unified Active States */
-    .dropdown-menu-nri .dropdown-item.active,
-    .dropdown-menu-nri .dropdown-item.active-item,
-    .dropdown-menu-nri .dropdown-item.text-gold,
-    .dropdown-menu-practice .dropdown-item.active,
-    .dropdown-menu-practice .dropdown-item.active-item,
-    .dropdown-menu-practice .dropdown-item.text-gold {
-        background-color: #1C1C1C !important;
-        color: #FED488 !important;
-        font-weight: 600 !important;
-        border-left-color: #C9A24D !important;
+    .header .dropdown-menu.dropdown-menu-nri .dropdown-item:focus-visible,
+    .header .dropdown-menu.dropdown-menu-practice .dropdown-item:focus-visible,
+    .header .dropdown-menu.dropdown-menu-partners .dropdown-item:focus-visible {
+        outline: 2px solid rgba(201, 162, 77, 0.75) !important;
+        outline-offset: -2px !important;
+    }
+
+    /* Consistent Active States */
+    .header .dropdown-menu.dropdown-menu-nri .dropdown-item.active,
+    .header .dropdown-menu.dropdown-menu-nri .dropdown-item.active-item,
+    .header .dropdown-menu.dropdown-menu-nri .dropdown-item.text-gold,
+    .header .dropdown-menu.dropdown-menu-practice .dropdown-item.active,
+    .header .dropdown-menu.dropdown-menu-practice .dropdown-item.active-item,
+    .header .dropdown-menu.dropdown-menu-practice .dropdown-item.text-gold,
+    .header .dropdown-menu.dropdown-menu-partners .dropdown-item.active,
+    .header .dropdown-menu.dropdown-menu-partners .dropdown-item.active-item,
+    .header .dropdown-menu.dropdown-menu-partners .dropdown-item.text-gold {
+        background-color: var(--rrc-dropdown-link-active-bg) !important;
+        color: var(--rrc-dropdown-link-hover-color) !important;
+        font-size: var(--rrc-dropdown-link-size) !important;
+        font-weight: var(--rrc-dropdown-link-weight) !important;
+        border-left-color: var(--rrc-dropdown-accent) !important;
+        padding: var(--rrc-dropdown-link-padding) !important;
+    }
+}
+
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    .header .dropdown-menu.dropdown-menu-nri {
+        width: 690px !important;
+        padding: 16px 20px !important;
+        column-gap: 28px !important;
+        transform: translateX(calc(-40% + var(--nri-shift, 0px))) !important;
     }
 }
 
 /* Mobile accordion guarantees across all viewports */
 .mobile-menu {
+    overflow-y: auto !important;
     overflow-x: hidden !important;
     max-width: 100vw !important;
 }
@@ -648,6 +791,124 @@ body {
 .mobile-menu .m-submenu .m-sub-item:focus {
     color: #c9a24d !important;
     background: rgba(201, 162, 77, 0.1);
+}
+
+/* NRI Services Mobile Nested Category Accordions */
+#mobileMenu #mNriMenu.m-submenu,
+#mobileMenu .m-submenu.m-nri-submenu {
+    display: none !important;
+    max-height: none !important;
+    overflow: visible !important;
+    background: rgba(255, 255, 255, 0.03) !important;
+    border-left: 2px solid #C9A24D !important;
+    margin: 2px 0 10px 0 !important;
+    padding: 4px 0 6px 10px !important;
+    border-radius: 0 4px 4px 0 !important;
+}
+
+#mobileMenu #mNriMenu.m-submenu.active,
+#mobileMenu #mNriMenu.m-submenu.show,
+#mobileMenu .m-submenu.m-nri-submenu.active,
+#mobileMenu .m-submenu.m-nri-submenu.show {
+    display: block !important;
+}
+
+#mobileMenu #mNriMenu .m-nri-category {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+#mobileMenu #mNriMenu .m-nri-category:last-child {
+    border-bottom: none !important;
+}
+
+#mobileMenu #mNriMenu .m-nri-cat-trigger {
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+    min-height: 44px !important;
+    padding: 10px 8px !important;
+    background: transparent !important;
+    border: none !important;
+    color: #E2C374 !important;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif !important;
+    font-size: 0.92rem !important;
+    font-weight: 600 !important;
+    line-height: 1.35 !important;
+    text-align: left !important;
+    white-space: normal !important;
+    overflow-wrap: break-word !important;
+    cursor: pointer !important;
+    transition: color 0.2s ease, background-color 0.2s ease !important;
+}
+
+#mobileMenu #mNriMenu .m-nri-cat-trigger:hover,
+#mobileMenu #mNriMenu .m-nri-cat-trigger:focus-visible,
+#mobileMenu #mNriMenu .m-nri-cat-trigger[aria-expanded="true"] {
+    color: #FED488 !important;
+    background: rgba(201, 162, 77, 0.08) !important;
+}
+
+#mobileMenu #mNriMenu .m-nri-cat-trigger i {
+    font-size: 0.78rem !important;
+    color: #C9A24D !important;
+    flex-shrink: 0 !important;
+    transition: transform 0.25s ease !important;
+    pointer-events: none !important;
+}
+
+#mobileMenu #mNriMenu .m-nri-cat-trigger[aria-expanded="true"] i {
+    transform: rotate(180deg) !important;
+}
+
+#mobileMenu #mNriMenu .m-nri-cat-panel {
+    display: none !important;
+    padding: 2px 0 8px 10px !important;
+    margin: 0 0 4px 6px !important;
+    border-left: 1px solid rgba(201, 162, 77, 0.35) !important;
+}
+
+#mobileMenu #mNriMenu .m-nri-cat-panel.is-open,
+#mobileMenu #mNriMenu .m-nri-cat-panel.active {
+    display: block !important;
+}
+
+#mobileMenu #mNriMenu .m-nri-cat-panel .m-sub-item {
+    display: flex !important;
+    align-items: center !important;
+    min-height: 40px !important;
+    padding: 8px 10px !important;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif !important;
+    font-size: 0.875rem !important;
+    font-weight: 400 !important;
+    line-height: 1.38 !important;
+    color: rgba(255, 255, 255, 0.88) !important;
+    text-decoration: none !important;
+    white-space: normal !important;
+    overflow-wrap: break-word !important;
+    background: transparent !important;
+    border: none !important;
+    border-left: 2px solid transparent !important;
+    border-radius: 0 4px 4px 0 !important;
+    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, padding-left 0.2s ease !important;
+}
+
+#mobileMenu #mNriMenu .m-nri-cat-panel .m-sub-item:hover,
+#mobileMenu #mNriMenu .m-nri-cat-panel .m-sub-item:focus-visible {
+    color: #FED488 !important;
+    background: rgba(201, 162, 77, 0.1) !important;
+    border-left-color: #C9A24D !important;
+    padding-left: 12px !important;
+}
+
+#mobileMenu #mNriMenu .m-nri-cat-panel .m-sub-item.active,
+#mobileMenu #mNriMenu .m-nri-cat-panel .m-sub-item.text-gold {
+    color: #FED488 !important;
+    font-size: 0.875rem !important;
+    font-weight: 600 !important;
+    background: rgba(201, 162, 77, 0.14) !important;
+    border-left-color: #C9A24D !important;
 }
 
 
