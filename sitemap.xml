@@ -585,4 +585,12 @@
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
+
+  <!-- NDPS Defense Practice Area Page -->
+  <url>
+    <loc>https://rrclawassociates.com/ndps-defense/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
 </urlset>
