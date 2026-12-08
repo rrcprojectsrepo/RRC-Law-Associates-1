@@ -593,4 +593,47 @@
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
+
+  <!-- Goondas Act Defence Legal Blogs (Published 2026-12-08) -->
+  <url>
+    <loc>https://rrclawassociates.com/goondas-act-tamil-nadu-legal-provisions/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+
+  <url>
+    <loc>https://rrclawassociates.com/grounds-challenging-goondas-act-detention/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+
+  <url>
+    <loc>https://rrclawassociates.com/habeas-corpus-petition-goondas-act-detention/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+
+  <url>
+    <loc>https://rrclawassociates.com/madras-high-court-goondas-act-detention-cases/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+
+  <url>
+    <loc>https://rrclawassociates.com/rights-of-family-members-goondas-act-detention/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+
+  <url>
+    <loc>https://rrclawassociates.com/legal-assistance-goondas-act-defence-tamil-nadu/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
 </urlset>
