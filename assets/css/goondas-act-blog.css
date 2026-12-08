@@ -972,6 +972,7 @@ body.gd-blog-page .gd-cta-btns .gd-btn-outline-gold {
 }
 
 @media (max-width: 600px) {
+
   body.gd-blog-page .gd-hero-container,
   body.gd-blog-page .gd-article-container {
     padding: 0 16px;
@@ -1005,4 +1006,3 @@ body.gd-blog-page .gd-cta-btns .gd-btn-outline-gold {
     padding: 16px 18px;
   }
 }
-

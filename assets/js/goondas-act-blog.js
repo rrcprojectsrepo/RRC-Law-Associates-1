@@ -182,4 +182,3 @@ document.addEventListener('DOMContentLoaded', function () {
     yearEl.textContent = String(new Date().getFullYear());
   }
 });
-
