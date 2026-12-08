@@ -387,3 +387,9 @@ RewriteRule ^ https://rrclawassociates.com/medical-negligence-compensation-india
 RewriteRule ^medical-negligence-compensation-india$ https://rrclawassociates.com/medical-negligence-compensation-india/ [R=301,L,QSA]
 RewriteRule ^medical-negligence-compensation-india/$ /medical-negligence-compensation-india.html [L,NC,QSA]
 
+# Goondas Act Defence Legal Blogs (6 Articles): Clean Trailing-Slash URLs
+RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s/+(goondas-act-tamil-nadu-legal-provisions|grounds-challenging-goondas-act-detention|habeas-corpus-petition-goondas-act-detention|madras-high-court-goondas-act-detention-cases|rights-of-family-members-goondas-act-detention|legal-assistance-goondas-act-defence-tamil-nadu)\.html(?:\?[^\s]*)?\s [NC]
+RewriteRule ^ https://rrclawassociates.com/%1/ [R=301,L,QSA]
+RewriteRule ^(goondas-act-tamil-nadu-legal-provisions|grounds-challenging-goondas-act-detention|habeas-corpus-petition-goondas-act-detention|madras-high-court-goondas-act-detention-cases|rights-of-family-members-goondas-act-detention|legal-assistance-goondas-act-defence-tamil-nadu)$ https://rrclawassociates.com/$1/ [R=301,L,QSA]
+RewriteRule ^(goondas-act-tamil-nadu-legal-provisions|grounds-challenging-goondas-act-detention|habeas-corpus-petition-goondas-act-detention|madras-high-court-goondas-act-detention-cases|rights-of-family-members-goondas-act-detention|legal-assistance-goondas-act-defence-tamil-nadu)/$ /$1.html [L,NC,QSA]
+
