@@ -231,6 +231,12 @@ RewriteRule ^ https://rrclawassociates.com/ndps-defense/ [R=301,L,QSA]
 RewriteRule ^ndps-defense$ https://rrclawassociates.com/ndps-defense/ [R=301,L,QSA]
 RewriteRule ^ndps-defense/$ /ndps-defense.html [L,NC,QSA]
 
+# Four Practice Area Service Pages (POCSO, DVC, PCR, GWOP): Canonical Clean Trailing-Slash URLs
+RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s/+(pocso-cases|domestic-violence-cases|protection-of-civil-rights|guardianship-and-wards)\.html(?:\?[^\s]*)?\s [NC]
+RewriteRule ^ https://rrclawassociates.com/%1/ [R=301,L,QSA]
+RewriteRule ^(pocso-cases|domestic-violence-cases|protection-of-civil-rights|guardianship-and-wards)$ https://rrclawassociates.com/$1/ [R=301,L,QSA]
+RewriteRule ^(pocso-cases|domestic-violence-cases|protection-of-civil-rights|guardianship-and-wards)/$ /$1.html [L,NC,QSA]
+
 # Practice Areas - Directory Guard & Customs Law Clean URL routing
 RewriteRule ^practice-areas/?$ https://rrclawassociates.com/core-practice-areas [R=301,L,NC]
 RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s/+practice-areas/customs-law/index\.html(?:\?[^\s]*)?\s [NC]

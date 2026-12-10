@@ -1,0 +1,466 @@
+/* ==========================================================================
+   RRC Law Associates — Homepage Practice Areas Automatic Carousel
+   Scoped strictly to #practice-areas so all other homepage sections, header,
+   and footer remain completely preserved.
+   ========================================================================== */
+
+#practice-areas.practice {
+  padding: 60px 20px 64px;
+  background: linear-gradient(180deg, #f9f7f3 0%, #ffffff 100%);
+  border-top: 1px solid rgba(201, 162, 77, 0.22);
+  border-bottom: 1px solid rgba(201, 162, 77, 0.22);
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+#practice-areas .practice-sec {
+  max-width: 1220px;
+  margin: 0 auto;
+}
+
+/* Balanced Compact Header */
+#practice-areas .pa-carousel-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px 24px;
+  margin-bottom: 26px;
+}
+
+#practice-areas .pa-carousel-heading {
+  text-align: left;
+  max-width: 680px;
+}
+
+#practice-areas .pa-carousel-heading .eyebrow {
+  display: inline-block;
+  color: #775A19;
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+#practice-areas .pa-carousel-heading .section-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.8rem, 2.8vw, 2.45rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #0E1C2F !important;
+  margin: 0 0 8px;
+  text-align: left;
+}
+
+#practice-areas .pa-carousel-heading .section-title::after {
+  margin-left: 0;
+  margin-top: 10px;
+}
+
+#practice-areas .pa-carousel-heading p {
+  color: #475569 !important;
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  font-size: 0.96rem;
+  line-height: 1.6;
+  margin: 0;
+  max-width: 62ch;
+}
+
+/* Header Controls Cluster (Prev / Next + All Link) */
+#practice-areas .pa-carousel-controls-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+#practice-areas .pa-carousel-all-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border-radius: 8px;
+  background-color: #0E1C2F;
+  color: #FED488 !important;
+  border: 1px solid rgba(201, 162, 77, 0.55);
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.22s ease, transform 0.2s ease, color 0.22s ease;
+}
+
+#practice-areas .pa-carousel-all-link:hover,
+#practice-areas .pa-carousel-all-link:focus-visible {
+  background-color: #c9a24d;
+  color: #081322 !important;
+  transform: translateY(-2px);
+}
+
+#practice-areas .pa-carousel-nav-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#practice-areas .pa-carousel-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: #0a0a0a;
+  color: #FED488;
+  border: 1.5px solid #c9a24d;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  box-shadow: 0 4px 12px rgba(14, 28, 47, 0.12);
+  transition: background-color 0.22s ease, color 0.22s ease, transform 0.2s ease, box-shadow 0.22s ease;
+}
+
+#practice-areas .pa-carousel-btn:hover {
+  background-color: #c9a24d;
+  color: #0a0a0a;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(201, 162, 77, 0.32);
+}
+
+#practice-areas .pa-carousel-btn:focus-visible {
+  outline: 2px solid #c9a24d;
+  outline-offset: 3px;
+}
+
+#practice-areas .pa-carousel-btn svg {
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+}
+
+/* Carousel Viewport & Responsive Track */
+#practice-areas .pa-carousel-shell {
+  --pa-per-view: 3;
+  --pa-gap: 22px;
+  position: relative;
+  width: 100%;
+}
+
+#practice-areas .pa-carousel-viewport {
+  overflow: hidden;
+  width: 100%;
+  padding: 10px 2px 16px;
+  touch-action: pan-y;
+}
+
+#practice-areas .pa-carousel-track {
+  display: flex;
+  align-items: stretch;
+  gap: var(--pa-gap);
+  transform: translate3d(0, 0, 0);
+  transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+#practice-areas .pa-carousel-track.is-dragging {
+  transition: none;
+}
+
+#practice-areas .pa-carousel-slide {
+  flex: 0 0 calc((100% - (var(--pa-per-view) - 1) * var(--pa-gap)) / var(--pa-per-view));
+  min-width: 0;
+  display: flex;
+}
+
+/* Practice Area Card (Black & Gold Executive Styling, Equal Height) */
+#practice-areas .pa-home-card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  border: 1px solid rgba(14, 28, 47, 0.11);
+  border-top: 3px solid #c9a24d;
+  border-radius: 14px;
+  padding: 22px 22px 20px;
+  box-shadow: 0 6px 20px rgba(14, 28, 47, 0.05);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.28s ease,
+              border-color 0.28s ease;
+}
+
+#practice-areas .pa-home-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(201, 162, 77, 0.07) 0%, transparent 55%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+}
+
+#practice-areas .pa-home-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 34px rgba(14, 28, 47, 0.11);
+  border-color: rgba(201, 162, 77, 0.65);
+}
+
+#practice-areas .pa-home-card:hover::before {
+  opacity: 1;
+}
+
+#practice-areas .pa-home-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  position: relative;
+  z-index: 1;
+}
+
+#practice-areas .pa-home-card-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 11px;
+  background-color: #0E1C2F;
+  border: 1.5px solid #c9a24d;
+  color: #FED488;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+#practice-areas .pa-home-card-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+#practice-areas .pa-home-card:hover .pa-home-card-icon {
+  background-color: #c9a24d;
+  color: #081322;
+  transform: scale(1.06);
+}
+
+#practice-areas .pa-home-card-tag {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: rgba(201, 162, 77, 0.14);
+  border: 1px solid rgba(201, 162, 77, 0.36);
+  color: #775A19;
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+#practice-areas .pa-home-card h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.16rem;
+  font-weight: 700;
+  line-height: 1.32;
+  color: #0E1C2F;
+  margin: 0 0 10px;
+  position: relative;
+  z-index: 1;
+  transition: color 0.22s ease;
+}
+
+#practice-areas .pa-home-card:hover h3 {
+  color: #775A19;
+}
+
+#practice-areas .pa-home-card p {
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #475569;
+  margin: 0 0 18px;
+  flex-grow: 1;
+  position: relative;
+  z-index: 1;
+}
+
+#practice-areas .pa-home-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  align-self: flex-start;
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  font-size: 0.87rem;
+  font-weight: 700;
+  color: #0E1C2F !important;
+  text-decoration: none;
+  padding-top: 12px;
+  border-top: 1px solid rgba(14, 28, 47, 0.08);
+  width: 100%;
+  justify-content: space-between;
+  position: relative;
+  z-index: 1;
+  transition: color 0.22s ease;
+}
+
+#practice-areas .pa-home-card-link span[aria-hidden="true"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: rgba(201, 162, 77, 0.16);
+  color: #775A19;
+  transition: transform 0.22s ease, background-color 0.22s ease, color 0.22s ease;
+}
+
+#practice-areas .pa-home-card:hover .pa-home-card-link,
+#practice-areas .pa-home-card-link:hover,
+#practice-areas .pa-home-card-link:focus-visible {
+  color: #775A19 !important;
+}
+
+#practice-areas .pa-home-card:hover .pa-home-card-link span[aria-hidden="true"],
+#practice-areas .pa-home-card-link:hover span[aria-hidden="true"] {
+  background-color: #0E1C2F;
+  color: #FED488;
+  transform: translateX(4px);
+}
+
+#practice-areas .pa-home-card-link:focus-visible {
+  outline: 2px solid #c9a24d;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Pagination Indicators & Status Bar */
+#practice-areas .pa-carousel-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+#practice-areas .pa-carousel-dots {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+#practice-areas .pa-carousel-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(14, 28, 47, 0.28);
+  background-color: rgba(14, 28, 47, 0.14);
+  padding: 0;
+  cursor: pointer;
+  transition: width 0.28s ease, background-color 0.24s ease, border-color 0.24s ease;
+}
+
+#practice-areas .pa-carousel-dot:hover {
+  border-color: #c9a24d;
+  background-color: rgba(201, 162, 77, 0.55);
+}
+
+#practice-areas .pa-carousel-dot.is-active {
+  width: 28px;
+  background-color: #c9a24d;
+  border-color: #775A19;
+}
+
+#practice-areas .pa-carousel-dot:focus-visible {
+  outline: 2px solid #c9a24d;
+  outline-offset: 3px;
+}
+
+#practice-areas .pa-carousel-counter {
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #475569;
+  letter-spacing: 0.04em;
+}
+
+/* Tablet Breakpoint: 2 Cards Visible (640px – 1023px) */
+@media (max-width: 1023.98px) {
+  #practice-areas.practice {
+    padding: 48px 18px 52px;
+  }
+
+  #practice-areas .pa-carousel-shell {
+    --pa-per-view: 2;
+    --pa-gap: 18px;
+  }
+
+  #practice-areas .pa-carousel-top {
+    margin-bottom: 20px;
+  }
+}
+
+/* Mobile Breakpoint: 1 Card Visible (< 640px) */
+@media (max-width: 639.98px) {
+  #practice-areas.practice {
+    padding: 36px 14px 40px;
+  }
+
+  #practice-areas .pa-carousel-shell {
+    --pa-per-view: 1;
+    --pa-gap: 14px;
+  }
+
+  #practice-areas .pa-carousel-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  #practice-areas .pa-carousel-controls-top {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  #practice-areas .pa-home-card {
+    padding: 20px 18px 18px;
+  }
+
+  #practice-areas .pa-home-card h3 {
+    font-size: 1.1rem;
+  }
+
+  #practice-areas .pa-carousel-dot {
+    width: 8px;
+    height: 8px;
+  }
+
+  #practice-areas .pa-carousel-dot.is-active {
+    width: 22px;
+  }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  #practice-areas .pa-carousel-track,
+  #practice-areas .pa-home-card,
+  #practice-areas .pa-home-card::before,
+  #practice-areas .pa-home-card-icon,
+  #practice-areas .pa-home-card-link span[aria-hidden="true"],
+  #practice-areas .pa-carousel-btn,
+  #practice-areas .pa-carousel-dot {
+    transition: none !important;
+  }
+
+  #practice-areas .pa-home-card:hover {
+    transform: none !important;
+  }
+}

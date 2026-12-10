@@ -71,6 +71,90 @@
         }
     ];
 
+    const NEW_PRACTICE_ITEMS = [
+        { label: 'POCSO Cases', footerLabel: 'POCSO Cases', href: '/pocso-cases/' },
+        { label: 'Domestic Violence Cases (DVC)', footerLabel: 'Domestic Violence Cases', href: '/domestic-violence-cases/' },
+        { label: 'Protection of Civil Rights (PCR)', footerLabel: 'Protection of Civil Rights', href: '/protection-of-civil-rights/' },
+        { label: 'Guardianship & Wards (GWOP)', footerLabel: 'Guardianship & Wards', href: '/guardianship-and-wards/' }
+    ];
+
+    function syncPracticeAreaLinks(desktopMenu, mobileMenu, currentPath) {
+        if (desktopMenu) {
+            const existingHrefs = new Set(
+                Array.from(desktopMenu.querySelectorAll('a.dropdown-item')).map(a => normalizePath(a.getAttribute('href')))
+            );
+            const anchorLi = desktopMenu.querySelector('a[href*="ndps-defense"]')?.closest('li') ||
+                desktopMenu.querySelector('a[href*="goondas-act-defense"]')?.closest('li');
+            let insertAfter = anchorLi;
+
+            NEW_PRACTICE_ITEMS.forEach(item => {
+                if (!existingHrefs.has(normalizePath(item.href))) {
+                    const li = document.createElement('li');
+                    const a = document.createElement('a');
+                    a.className = 'dropdown-item';
+                    a.href = item.href;
+                    a.textContent = item.label;
+                    if (isItemActive(item.href, null, currentPath)) {
+                        a.classList.add('active');
+                    }
+                    li.appendChild(a);
+                    if (insertAfter && insertAfter.parentNode === desktopMenu) {
+                        insertAfter.insertAdjacentElement('afterend', li);
+                        insertAfter = li;
+                    } else {
+                        desktopMenu.appendChild(li);
+                    }
+                }
+            });
+        }
+
+        if (mobileMenu) {
+            const existingMobHrefs = new Set(
+                Array.from(mobileMenu.querySelectorAll('a.m-sub-item')).map(a => normalizePath(a.getAttribute('href')))
+            );
+            let insertAfterMob = mobileMenu.querySelector('a[href*="ndps-defense"]') ||
+                mobileMenu.querySelector('a[href*="goondas-act-defense"]');
+
+            NEW_PRACTICE_ITEMS.forEach(item => {
+                if (!existingMobHrefs.has(normalizePath(item.href))) {
+                    const a = document.createElement('a');
+                    a.className = 'm-sub-item';
+                    a.href = item.href;
+                    a.textContent = item.label;
+                    if (isItemActive(item.href, null, currentPath)) {
+                        a.classList.add('active');
+                    }
+                    if (insertAfterMob && insertAfterMob.parentNode === mobileMenu) {
+                        insertAfterMob.insertAdjacentElement('afterend', a);
+                        insertAfterMob = a;
+                    } else {
+                        mobileMenu.appendChild(a);
+                    }
+                }
+            });
+        }
+
+        const footerPracticeHeading = Array.from(document.querySelectorAll('footer.footer h4')).find(
+            h => h.textContent.trim().toLowerCase() === 'practice areas'
+        );
+        const footerList = footerPracticeHeading?.nextElementSibling;
+        if (footerList && footerList.tagName === 'UL') {
+            const existingFooterHrefs = new Set(
+                Array.from(footerList.querySelectorAll('a')).map(a => normalizePath(a.getAttribute('href')))
+            );
+            NEW_PRACTICE_ITEMS.forEach(item => {
+                if (!existingFooterHrefs.has(normalizePath(item.href))) {
+                    const li = document.createElement('li');
+                    const a = document.createElement('a');
+                    a.href = item.href;
+                    a.textContent = item.footerLabel;
+                    li.appendChild(a);
+                    footerList.appendChild(li);
+                }
+            });
+        }
+    }
+
     function normalizePath(value) {
         return (value || '').replace(/\/$/, '').replace(/\.html$/, '');
     }
@@ -314,8 +398,12 @@
         if (practiceMenu) {
             if (!practiceMenu.id) practiceMenu.id = 'practiceMenu';
             practiceMenu.setAttribute('aria-labelledby', 'practiceDropdown');
+            syncPracticeAreaLinks(practiceMenu, document.getElementById('mPracticeMenu'), normalizePath(window.location.pathname));
             practiceMenu.querySelectorAll('.dropdown-item').forEach(link => {
                 link.classList.remove('text-uppercase', 'fw-bold');
+                if (isItemActive(link.getAttribute('href'), null, normalizePath(window.location.pathname))) {
+                    link.classList.add('active');
+                }
             });
         }
 
