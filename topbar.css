@@ -457,14 +457,14 @@ body {
         z-index: 1250 !important;
     }
 
-    /* Practice Areas: 2 balanced columns (9 rows x 2 cols), compact width */
+    /* Practice Areas: 2 balanced columns (10 rows x 2 cols), compact width */
     .header .dropdown-menu.dropdown-menu-practice {
         --practice-shift: 0px;
         width: 600px !important;
         min-width: 0 !important;
         display: none;
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        grid-template-rows: repeat(9, auto) !important;
+        grid-template-rows: repeat(10, auto) !important;
         grid-auto-flow: column !important;
         column-gap: 24px !important;
         row-gap: 4px !important;
@@ -483,7 +483,7 @@ body {
         pointer-events: none !important;
     }
 
-    /* NRI Services: Categorized 2-Column Mega Menu (5 categories, 21 Title Case links) */
+    /* NRI Services: Categorized 2-Column Mega Menu (4 categories, 20 Title Case links) */
     .header .dropdown-menu.dropdown-menu-nri {
         --nri-shift: 0px;
         width: 750px !important;

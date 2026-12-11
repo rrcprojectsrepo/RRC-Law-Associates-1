@@ -1,6 +1,6 @@
 /**
  * RRC Law Associates - Premium Unified Navigation Mega-Menu Controller
- * Version: 20261111-1
+ * Version: 20261211-1
  * Unified Black & Gold System for NRI Services, Practice Areas, and Legal Partners (featuring International Professional Associates)
  * Split Navigation Trigger: Practice Areas text link navigates; down arrow button toggles dropdown
  */
@@ -30,7 +30,8 @@
                 { label: 'OCI Card & Ancestry Assistance', href: '/oci-card-assistance' },
                 { label: 'U.S.–India Documentation', href: '/us-india-documentation-services/' },
                 { label: 'Immigration & Visa Advisory', href: '/immigration-services/' },
-                { label: 'Certified Legal Translations', href: '/translation-services/' }
+                { label: 'Certified Legal Translations', href: '/translation-services/' },
+                { label: 'Notary Services', href: '/notary-services/' }
             ]
         },
         {
@@ -58,17 +59,31 @@
                 { label: 'Patent Filing & Registration', href: '/patent-filing-registration/' },
                 { label: 'Industrial Design Filing & Registration', href: '/industrial-design-registration/' }
             ]
-        },
-        {
-            id: 'other-legal',
-            mobilePanelId: 'mNriCatOther',
-            title: 'Other Legal Services',
-            column: 'left',
-            items: [
-                { label: 'Criminal Cases', href: '/nri-criminal-case' },
-                { label: 'Family & Matrimonial', href: '/nri-family-matrimonial' }
-            ]
         }
+    ];
+
+    const EXPECTED_NRI_ITEMS = NRI_CATEGORIES.flatMap(cat => cat.items);
+
+    const PRACTICE_ITEMS = [
+        { label: 'SARFAESI Proceedings & Debt Recovery', href: '/practice-areas/sarfaesi-proceedings/' },
+        { label: 'Company Corporate Law', href: '/company-incorporation/' },
+        { label: 'Customs Law Advisory & Litigation', href: '/practice-areas/customs-law/' },
+        { label: 'Family Law Workspace', href: '/family-law.html' },
+        { label: 'Family & Matrimonial', href: '/nri-family-matrimonial' },
+        { label: 'Intellectual Property Advisory', href: '/intellectual-property.html' },
+        { label: 'Labour & Employment Protection', href: '/employment-law.html' },
+        { label: 'Criminal Cases', href: '/nri-criminal-case' },
+        { label: 'White Collar Crime Defense', href: '/white-collar-crime.html' },
+        { label: 'Goondas Act Defense', href: '/goondas-act-defense.html' },
+        { label: 'NDPS Defense', href: '/ndps-defense/' },
+        { label: 'POCSO Cases', href: '/pocso-cases/' },
+        { label: 'Domestic Violence Cases (DVC)', href: '/domestic-violence-cases/' },
+        { label: 'Protection of Civil Rights (PCR)', href: '/protection-of-civil-rights/' },
+        { label: 'Guardianship & Wards (GWOP)', href: '/guardianship-and-wards/' },
+        { label: 'Property Law & Due Diligence', href: '/property-law.html' },
+        { label: 'Cyber Law Desk', href: '/cyber-law.html' },
+        { label: 'Litigation & Dispute Resolution', href: '/litigation-dispute-resolution.html' },
+        { label: 'Cheque Bounce Lawyer', href: '/cheque-bounce-lawyer.html' }
     ];
 
     const NEW_PRACTICE_ITEMS = [
@@ -78,60 +93,38 @@
         { label: 'Guardianship & Wards (GWOP)', footerLabel: 'Guardianship & Wards', href: '/guardianship-and-wards/' }
     ];
 
+    function doesLinksListMatch(container, selector, expectedItems) {
+        if (!container) return false;
+        const links = Array.from(container.querySelectorAll(selector));
+        if (links.length !== expectedItems.length) return false;
+        return expectedItems.every((item, idx) => {
+            const link = links[idx];
+            return normalizePath(link.getAttribute('href')) === normalizePath(item.href) &&
+                link.textContent.replace(/\s+/g, ' ').trim() === item.label;
+        });
+    }
+
     function syncPracticeAreaLinks(desktopMenu, mobileMenu, currentPath) {
         if (desktopMenu) {
-            const existingHrefs = new Set(
-                Array.from(desktopMenu.querySelectorAll('a.dropdown-item')).map(a => normalizePath(a.getAttribute('href')))
-            );
-            const anchorLi = desktopMenu.querySelector('a[href*="ndps-defense"]')?.closest('li') ||
-                desktopMenu.querySelector('a[href*="goondas-act-defense"]')?.closest('li');
-            let insertAfter = anchorLi;
-
-            NEW_PRACTICE_ITEMS.forEach(item => {
-                if (!existingHrefs.has(normalizePath(item.href))) {
-                    const li = document.createElement('li');
-                    const a = document.createElement('a');
-                    a.className = 'dropdown-item';
-                    a.href = item.href;
-                    a.textContent = item.label;
-                    if (isItemActive(item.href, null, currentPath)) {
-                        a.classList.add('active');
-                    }
-                    li.appendChild(a);
-                    if (insertAfter && insertAfter.parentNode === desktopMenu) {
-                        insertAfter.insertAdjacentElement('afterend', li);
-                        insertAfter = li;
-                    } else {
-                        desktopMenu.appendChild(li);
-                    }
-                }
-            });
+            const activeItem = desktopMenu.querySelector('.dropdown-item.active, .dropdown-item.active-item, .dropdown-item.text-gold');
+            const activeHref = activeItem ? activeItem.getAttribute('href') : null;
+            if (!doesLinksListMatch(desktopMenu, 'a.dropdown-item', PRACTICE_ITEMS)) {
+                desktopMenu.innerHTML = PRACTICE_ITEMS.map(item => {
+                    const activeClass = isItemActive(item.href, activeHref, currentPath) ? ' active' : '';
+                    return `<li><a class="dropdown-item${activeClass}" href="${escapeHtml(item.href)}">${escapeHtml(item.label)}</a></li>`;
+                }).join('');
+            }
         }
 
         if (mobileMenu) {
-            const existingMobHrefs = new Set(
-                Array.from(mobileMenu.querySelectorAll('a.m-sub-item')).map(a => normalizePath(a.getAttribute('href')))
-            );
-            let insertAfterMob = mobileMenu.querySelector('a[href*="ndps-defense"]') ||
-                mobileMenu.querySelector('a[href*="goondas-act-defense"]');
-
-            NEW_PRACTICE_ITEMS.forEach(item => {
-                if (!existingMobHrefs.has(normalizePath(item.href))) {
-                    const a = document.createElement('a');
-                    a.className = 'm-sub-item';
-                    a.href = item.href;
-                    a.textContent = item.label;
-                    if (isItemActive(item.href, null, currentPath)) {
-                        a.classList.add('active');
-                    }
-                    if (insertAfterMob && insertAfterMob.parentNode === mobileMenu) {
-                        insertAfterMob.insertAdjacentElement('afterend', a);
-                        insertAfterMob = a;
-                    } else {
-                        mobileMenu.appendChild(a);
-                    }
-                }
-            });
+            const activeMobItem = mobileMenu.querySelector('.m-sub-item.active, .m-sub-item.text-gold');
+            const activeMobHref = activeMobItem ? activeMobItem.getAttribute('href') : null;
+            if (!doesLinksListMatch(mobileMenu, 'a.m-sub-item', PRACTICE_ITEMS)) {
+                mobileMenu.innerHTML = PRACTICE_ITEMS.map(item => {
+                    const activeClass = isItemActive(item.href, activeMobHref, currentPath) ? ' active' : '';
+                    return `<a class="m-sub-item${activeClass}" href="${escapeHtml(item.href)}">${escapeHtml(item.label)}</a>`;
+                }).join('');
+            }
         }
 
         const footerPracticeHeading = Array.from(document.querySelectorAll('footer.footer h4')).find(
@@ -169,7 +162,8 @@
 
     function isItemActive(href, activeHref, currentPath) {
         const normHref = normalizePath(href);
-        return (activeHref && href === activeHref) ||
+        const normActive = normalizePath(activeHref);
+        return (normActive && normHref === normActive) ||
             (normHref && normHref === currentPath && currentPath !== '');
     }
 
@@ -315,8 +309,8 @@
             const activeItem = nriMenu.querySelector('.dropdown-item.active, .dropdown-item.active-item, .dropdown-item.text-gold');
             const activeHref = activeItem ? activeItem.getAttribute('href') : null;
 
-            // Upgrade or standardize to the 5-category 2-column mega menu
-            if (!nriMenu.querySelector('.nri-category-group') || nriMenu.querySelectorAll('.dropdown-item').length !== 21) {
+            // Upgrade or standardize to the 4-category 2-column mega menu
+            if (!nriMenu.querySelector('.nri-category-group') || !doesLinksListMatch(nriMenu, '.dropdown-item', EXPECTED_NRI_ITEMS)) {
                 nriMenu.innerHTML = buildDesktopNriMenuHtml(activeHref, currentPath);
             } else {
                 nriMenu.querySelectorAll('.dropdown-item').forEach(link => {
@@ -778,7 +772,7 @@
                 const activeMobEl = mNriMenuEl.querySelector('.m-sub-item.active, .m-sub-item.text-gold');
                 const activeMobHref = activeMobEl ? activeMobEl.getAttribute('href') : null;
 
-                if (!mNriMenuEl.querySelector('.m-nri-category') || mNriMenuEl.querySelectorAll('.m-sub-item').length !== 21) {
+                if (!mNriMenuEl.querySelector('.m-nri-category') || !doesLinksListMatch(mNriMenuEl, '.m-sub-item', EXPECTED_NRI_ITEMS)) {
                     mNriMenuEl.innerHTML = buildMobileNriCategoriesHtml(activeMobHref, currentPath);
                 } else {
                     mNriMenuEl.querySelectorAll('.m-sub-item').forEach(link => {
