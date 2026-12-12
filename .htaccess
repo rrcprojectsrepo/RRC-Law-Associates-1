@@ -252,6 +252,12 @@ RewriteRule ^practice-areas/sarfaesi-proceedings$ https://rrclawassociates.com/p
 RewriteRule ^sarfaesi-proceedings/?$ https://rrclawassociates.com/practice-areas/sarfaesi-proceedings/ [R=301,L,NC]
 RewriteRule ^practice-areas/sarfaesi-proceedings/$ /practice-areas/sarfaesi-proceedings/index.html [L,NC,QSA]
 
+# Consumer Law Legal Blogs (6 Articles): Clean Trailing-Slash URLs
+RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s/+(consumer-rights-under-consumer-protection-act-2019|how-to-file-consumer-complaint-in-india|legal-remedies-defective-products-deficiency-services-india|consumer-rights-online-shopping-ecommerce-india|district-state-national-consumer-commissions-india|consumer-compensation-harassment-unfair-trade-practices-india)\.html(?:\?[^\s]*)?\s [NC]
+RewriteRule ^ https://rrclawassociates.com/%1/ [R=301,L,QSA]
+RewriteRule ^(consumer-rights-under-consumer-protection-act-2019|how-to-file-consumer-complaint-in-india|legal-remedies-defective-products-deficiency-services-india|consumer-rights-online-shopping-ecommerce-india|district-state-national-consumer-commissions-india|consumer-compensation-harassment-unfair-trade-practices-india)$ https://rrclawassociates.com/$1/ [R=301,L,QSA]
+RewriteRule ^(consumer-rights-under-consumer-protection-act-2019|how-to-file-consumer-complaint-in-india|legal-remedies-defective-products-deficiency-services-india|consumer-rights-online-shopping-ecommerce-india|district-state-national-consumer-commissions-india|consumer-compensation-harassment-unfair-trade-practices-india)/$ /$1.html [L,NC,QSA]
+
 # 5. Site-wide clean URL: 301 redirect remaining .html requests to clean URLs (without trailing slash)
 RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s([^.]+)\.html(?:\?[^\s]*)?\s [NC]
 RewriteRule ^ %1 [R=301,L,QSA]
